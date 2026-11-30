@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.11.29";   // 위클리 리뷰 48주차(11.23~11.28) 발간 · 상승(S&P 500 +5.60%) · 보유 13종목 11/27 종가 반영
+const LAST_UPDATED = "2026.11.30";   // MU 차기 실적발표일 확정(현지 12/17 AMC → KST 12/18) · 신규 보고서 없음
 
 const REPORTS_DB = [
   {
@@ -902,7 +902,7 @@ const REPORTS_DB = [
 //                 화면은 항상 KST로 보여주고, 캘린더 일정은 이 값으로 만들어 해외에서도 현지시간 자동 변환된다.
 //   last_report : 직전 실제 발표일 (state.json의 last_report_date) — KPI '이번 분기 발표 n/13' 계산에 쓴다
 const UPCOMING_DB = [
-  { ticker: "MU", name: "Micron", date: "2026-12-17", estimated: true, when: null, utc: null, last_report: "2026-10-01" },
+  { ticker: "MU", name: "Micron", date: "2026-12-18", estimated: false, when: "amc", utc: "20261217T213000Z", last_report: "2026-10-01" },
   { ticker: "000660", name: "SK하이닉스", short: "하이닉스", date: "2027-01-27", estimated: true, when: null, utc: null, last_report: "2026-10-28" },
   { ticker: "MSFT", name: "Microsoft", date: "2027-01-28", estimated: true, when: null, utc: null, last_report: "2026-10-29" },
   { ticker: "AAPL", name: "Apple", date: "2027-01-29", estimated: true, when: null, utc: null, last_report: "2026-11-03" },
