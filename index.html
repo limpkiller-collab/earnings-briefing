@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.02";   // ISM 제조업 11월 + JOLTs 10월 보고서 · 급등락 MARKET 후속(미국 12/1 세션 5종목)
+const LAST_UPDATED = "2026.12.03";   // ISM 제조업 11월 + JOLTs 10월 보고서 · 급등락 MARKET 후속(미국 12/1 세션 5종목)
 
 const REPORTS_DB = [
   {
@@ -1233,7 +1233,7 @@ const MACRO_REPORTS_DB = [
 
 // 경제 지표 일정 (모든 날짜 한국시간 · tier 3=★★★ 2=★★ 1=★ · last_release=직전 발표일)
 const MACRO_UPCOMING_DB = [
-  { id: "ADP", name: "ADP 민간고용", short: "ADP", period: "11월", date: "2026-12-02", estimated: true, utc: null, tier: 1, last_release: "2026-11-04" },
+  { id: "ADP", name: "ADP 민간고용", short: "ADP", period: "12월", date: "2027-01-06", estimated: true, utc: null, tier: 1, last_release: "2026-12-02" },
   { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2026-12-03", estimated: true, utc: "20261203T133000Z", tier: 1, last_release: "2026-11-25" },
   { id: "NFP", name: "고용보고서(NFP)", short: "고용보고서", period: "11월", date: "2026-12-04", estimated: false, utc: "20261204T133000Z", tier: 3, last_release: "2026-11-06" },
   { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "12월 예비", date: "2026-12-12", estimated: true, utc: null, tier: 1, last_release: "2026-11-21" },
@@ -1391,19 +1391,19 @@ const WATCH_DB = [
 
 // 밸류에이션 스냅샷 (실적 보고서 발행 시 해당 종목 행 갱신 · KRW 종목은 원 단위 · eps는 조정 EPS 컨센서스)
 const VAL_DB = [
-  { ticker: "NVDA", price: 156.67, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
-  { ticker: "MU", price: 731.58, tgt: 1562, eps_cur: 176.58, eps_next: null, note: "⚠ 목표가 10.28 집계 · BNP $775·UBS $1,100 하향 미반영" },
-  { ticker: "MSFT", price: 475.46, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
-  { ticker: "GOOGL", price: 299.98, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
-  { ticker: "AAPL", price: 351.19, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
-  { ticker: "PLTR", price: 180.55, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
-  { ticker: "KO", price: 93.98, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
-  { ticker: "ABBV", price: 284.83, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
-  { ticker: "O", price: 58.78, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
-  { ticker: "CRWV", price: 51.03, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 27.89, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
-  { ticker: "SMR", price: 3.85, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
-  { ticker: "000660", price: 1260000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
+  { ticker: "NVDA", price: 151.72, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
+  { ticker: "MU", price: 719.51, tgt: 1562, eps_cur: 176.58, eps_next: null, note: "⚠ 목표가 10.28 집계 · BNP $775·UBS $1,100 하향 미반영" },
+  { ticker: "MSFT", price: 476.54, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
+  { ticker: "GOOGL", price: 291.63, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
+  { ticker: "AAPL", price: 350.95, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
+  { ticker: "PLTR", price: 183.84, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
+  { ticker: "KO", price: 94.58, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
+  { ticker: "ABBV", price: 286.20, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
+  { ticker: "O", price: 59.34, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
+  { ticker: "CRWV", price: 52.11, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
+  { ticker: "IONQ", price: 28.79, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "SMR", price: 3.84, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
+  { ticker: "000660", price: 1291000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
 // 기업 이벤트 (실적발표 제외 · macro-briefing 월간 갱신 때 함께 확인 · estimated=보도 기준 예상)
@@ -1537,6 +1537,20 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "NVDA", name: "NVIDIA", kind: "stock", date: "2026-12-03",
+    chg: -3.16, chg_label: "-3.16%", price_label: "$151.72 · 장중 $149.22", cause: "규제 리스크",
+    oneliner: "젠슨 황이 비공개 증언에서 일부 칩의 중국 유출을 인정했다는 의원 성명이 나왔어요.",
+    spark: [200.13, 181.6, 186.64, 178.67, 168.89, 173.73, 166.19, 162.85, 156.14, 155.46, 150.96, 145.98, 125.53, 165.05, 155.38, 149.3, 150.49, 152.55, 156.67, 151.72],
+    created: "2026.12.03", file: "급등락/급등락_NVDA_2026.12.03.html"
+  },
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-03",
+    chg: 3.23, chg_label: "+3.23%", price_label: "$28.79 · 닷새 연속 상승", cause: "업종 동행(후속)",
+    oneliner: "회사 고유 재료는 없었고 양자 업종 호재 속에 닷새 연속 올랐어요.",
+    spark: [29.54, 26.43, 32.62, 35.34, 34.99, 34.06, 30.86, 28.88, 26.45, 24.84, 23.48, 22.71, 20.72, 23.34, 22.4, 23.54, 24.97, 26.26, 27.89, 28.79],
+    created: "2026.12.03", file: "급등락/급등락_MARKET_2026.12.01.html"
+  },
   {
     asset: "MARKET", name: "AI 반등 5종목", kind: "market", date: "2026-12-02",
     chg: 7.22, chg_label: "+7.22%", price_label: "PLTR $180.55 · 나스닥 +1.31%", cause: "AI 반등(후속)",
