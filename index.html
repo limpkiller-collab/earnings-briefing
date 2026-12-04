@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.03";   // ISM 제조업 11월 + JOLTs 10월 보고서 · 급등락 MARKET 후속(미국 12/1 세션 5종목)
+const LAST_UPDATED = "2026.12.04";   // ISM 서비스업 11월 보고서 · 급등락 IONQ(+20.32%) · MARKET 후속(12/3 세션 MU·CRWV·하이닉스)
 
 const REPORTS_DB = [
   {
@@ -921,6 +921,13 @@ const UPCOMING_DB = [
 // ----- 경제 지표 (macro-briefing 스킬이 갱신) -----
 // verdict: GOOD(시장 우호적)/BAD(비우호적)/NEUT(중립), vlabel: 한글 한 단어
 const MACRO_REPORTS_DB = [
+  {
+    id: "ISM_SVC", name: "ISM 서비스업 PMI", period: "2026년 11월", category: "심리", tier: 2,
+    report_date: "2026-12-04", created: "2026.12.04", verdict: "GOOD", vlabel: "확장",
+    surprise: { text: "예측 +1.3p", cls: "up" },
+    oneliner: "29개월째 확장이에요. 신규주문이 5년 만의 최고로 뛰었고 고용만 50 아래로 내려갔어요.",
+    file: "경제지표/경제지표_ISM_SVC_2026.11_2026.12.04.html"
+  },
   {
     id: "JOLTS", name: "JOLTs 구인건수", period: "2026년 10월", category: "고용", tier: 2,
     report_date: "2026-12-02", created: "2026.12.02", verdict: "BAD", vlabel: "과열",
@@ -1234,7 +1241,7 @@ const MACRO_REPORTS_DB = [
 // 경제 지표 일정 (모든 날짜 한국시간 · tier 3=★★★ 2=★★ 1=★ · last_release=직전 발표일)
 const MACRO_UPCOMING_DB = [
   { id: "ADP", name: "ADP 민간고용", short: "ADP", period: "12월", date: "2027-01-06", estimated: true, utc: null, tier: 1, last_release: "2026-12-02" },
-  { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2026-12-03", estimated: true, utc: "20261203T133000Z", tier: 1, last_release: "2026-11-25" },
+  { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2026-12-10", estimated: true, utc: "20261210T133000Z", tier: 1, last_release: "2026-12-03" },
   { id: "NFP", name: "고용보고서(NFP)", short: "고용보고서", period: "11월", date: "2026-12-04", estimated: false, utc: "20261204T133000Z", tier: 3, last_release: "2026-11-06" },
   { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "12월 예비", date: "2026-12-12", estimated: true, utc: null, tier: 1, last_release: "2026-11-21" },
   { id: "CPI", name: "소비자물가지수(CPI)", short: "CPI", period: "11월", date: "2026-12-10", estimated: false, utc: "20261210T133000Z", tier: 3, last_release: "2026-11-10" },
@@ -1251,7 +1258,7 @@ const MACRO_UPCOMING_DB = [
   { id: "GDP_2ND", name: "GDP 잠정치", short: "GDP잠정", period: "4분기", date: "2027-02-25", estimated: true, utc: null, tier: 2, last_release: "2026-11-25" },
   { id: "DURABLE", name: "내구재 주문", short: "내구재", period: "11월", date: "2026-12-23", estimated: false, utc: "20261223T133000Z", tier: 1, last_release: "2026-11-25" },
   { id: "BEIGE", name: "베이지북", short: "베이지북", period: "1월 회의 대비", date: "2027-01-13", estimated: true, utc: null, tier: 1, last_release: "2026-11-26" },
-  { id: "ISM_SVC", name: "ISM 서비스업 PMI", short: "ISM서비스", period: "11월", date: "2026-12-04", estimated: false, utc: "20261203T150000Z", tier: 2, last_release: "2026-11-05" },
+  { id: "ISM_SVC", name: "ISM 서비스업 PMI", short: "ISM서비스", period: "12월", date: "2027-01-08", estimated: false, utc: "20270107T150000Z", tier: 2, last_release: "2026-12-04" },
   { id: "ISM_MFG", name: "ISM 제조업 PMI", short: "ISM제조", period: "12월", date: "2027-01-05", estimated: true, utc: null, tier: 2, last_release: "2026-12-02" },
   { id: "JOLTS", name: "JOLTs 구인건수", short: "JOLTs", period: "11월", date: "2027-01-06", estimated: false, utc: "20270105T150000Z", tier: 2, last_release: "2026-12-02" },
   { id: "FOMC", name: "FOMC 금리결정", short: "FOMC", period: "12월 회의", date: "2026-12-10", estimated: false, utc: "20261209T190000Z", tier: 3, last_release: "2026-10-29" },
@@ -1272,11 +1279,11 @@ const WATCH_DB = [
     "채용률 3.4%가 더 내려오는지 — 2024년 2월 이후 3.5%를 넘은 적이 없어요",
     "퇴직 330.0만건·2.1%가 다시 2.2%로 올라가는지 — 9월 수정치가 2.2%였어요",
     "해고율 1.0%가 유지되는지 — 정보 업종 해고 +2.5만건이 이어지면 신호가 바뀌어요"]},
-  { key: "ISM_SVC", name: "ISM 서비스업 PMI 11월", date: "2026-12-04", type: "m", items: [
-    "신규주문 55.9가 두 달 연속 내려가는지 — 55 아래면 수요 둔화, 58 위면 10월이 일회성이에요",
-    "수주잔고 58.0과 공급자배송 56.7이 함께 더 오르는지 — 둘 다 2022년 중반 이후 최고 구간이에요",
-    "가격 73.0이 70선을 깨는지 — 12개월 평균 69.2는 2023년 4월 이후 최고예요",
-    "고용 51.4가 석 달 연속 50 위를 지키는지 — 11월 6일 고용보고서와 방향이 맞는지 먼저 봐요"]},
+  { key: "ISM_SVC", name: "ISM 서비스업 PMI 12월", date: "2027-01-08", type: "m", items: [
+    "신규주문 61.9가 60 위를 지키는지 — 2021년 12월 62.0 이후 가장 높은 자리예요",
+    "고용 48.9가 한 달짜리였는지 — 50 복귀 여부와 12월 4일 고용보고서의 방향이 맞는지 봐요",
+    "가격 68.5가 70 아래를 유지하는지 — 12개월 평균 69.5는 2023년 4월 이후 최고예요",
+    "수주잔고 50.5가 50을 깨는지 — 깨면 10개월 이어진 확장이 끊겨요"]},
   { key: "ISM_MFG", name: "ISM 제조업 PMI 12월", date: "2027-01-05", type: "m", items: [
     "생산 54.8이 되돌려지는지 — 신규주문 56.9가 앞선 자리를 다음 달 생산이 따라오는지",
     "가격 70.2가 70선을 깨는지 — 깨면 26개월 이어진 상승 흐름이 처음 꺾여요",
@@ -1391,19 +1398,19 @@ const WATCH_DB = [
 
 // 밸류에이션 스냅샷 (실적 보고서 발행 시 해당 종목 행 갱신 · KRW 종목은 원 단위 · eps는 조정 EPS 컨센서스)
 const VAL_DB = [
-  { ticker: "NVDA", price: 151.72, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
-  { ticker: "MU", price: 719.51, tgt: 1562, eps_cur: 176.58, eps_next: null, note: "⚠ 목표가 10.28 집계 · BNP $775·UBS $1,100 하향 미반영" },
-  { ticker: "MSFT", price: 476.54, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
-  { ticker: "GOOGL", price: 291.63, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
-  { ticker: "AAPL", price: 350.95, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
-  { ticker: "PLTR", price: 183.84, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
-  { ticker: "KO", price: 94.58, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
-  { ticker: "ABBV", price: 286.20, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
-  { ticker: "O", price: 59.34, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
-  { ticker: "CRWV", price: 52.11, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 28.79, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
-  { ticker: "SMR", price: 3.84, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
-  { ticker: "000660", price: 1291000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
+  { ticker: "NVDA", price: 150.57, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
+  { ticker: "MU", price: 761.10, tgt: 1562, eps_cur: 176.58, eps_next: null, note: "⚠ 목표가 10.28 집계 · BNP $775·UBS $1,100 하향 미반영" },
+  { ticker: "MSFT", price: 467.11, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
+  { ticker: "GOOGL", price: 291.71, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
+  { ticker: "AAPL", price: 346.85, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
+  { ticker: "PLTR", price: 181.77, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
+  { ticker: "KO", price: 94.85, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
+  { ticker: "ABBV", price: 285.60, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
+  { ticker: "O", price: 59.60, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
+  { ticker: "CRWV", price: 54.62, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
+  { ticker: "IONQ", price: 34.64, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "SMR", price: 3.91, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
+  { ticker: "000660", price: 1337000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
 // 기업 이벤트 (실적발표 제외 · macro-briefing 월간 갱신 때 함께 확인 · estimated=보도 기준 예상)
@@ -1537,6 +1544,34 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-04",
+    chg: 20.32, chg_label: "+20.32%", price_label: "$34.64 · 20거래일 고점에 2%", cause: "정책 수혜",
+    oneliner: "미 국가안보국이 양자내성암호 전환을 촉구하면서 양자 업종이 통째로 뛰었어요.",
+    spark: [26.43, 32.62, 35.34, 34.99, 34.06, 30.86, 28.88, 26.45, 24.84, 23.48, 22.71, 20.72, 23.34, 22.4, 23.54, 24.97, 26.26, 27.89, 28.79, 34.64],
+    created: "2026.12.04", file: "급등락/급등락_IONQ_2026.12.04.html"
+  },
+  {
+    asset: "MU", name: "Micron", kind: "stock", date: "2026-12-04",
+    chg: 5.78, chg_label: "+5.78%", price_label: "$761.10", cause: "의견 상향(후속 블록)",
+    oneliner: "골드만삭스가 중립에서 매수로 올렸어요. 2027년까지 D램 수급이 더 조인다고 봤어요.",
+    spark: [656.39, 690.0, 733.15, 725.11, 811.3, 798.44, 778.31, 719.02, 712.42, 705.27, 690.44, 594.51, 707.7, 629.79, 601.25, 646.95, 690.46, 731.58, 719.51, 761.1],
+    created: "2026.12.04", file: "급등락/급등락_MARKET_2026.12.01.html"
+  },
+  {
+    asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2026-12-04",
+    chg: 4.82, chg_label: "+4.82%", price_label: "$54.62", cause: "업종 동행(후속 블록)",
+    oneliner: "세미애널리시스의 네오클라우드 호평에 네비우스·IREN과 함께 올랐어요.",
+    spark: [43.66, 46.4, 48.98, 48.73, 60.77, 56.6, 53.13, 49.88, 49.89, 47.83, 44.91, 39.51, 48.33, 42.61, 42.57, 44.15, 47.96, 51.03, 52.11, 54.62],
+    created: "2026.12.04", file: "급등락/급등락_MARKET_2026.12.01.html"
+  },
+  {
+    asset: "000660", name: "SK하이닉스", kind: "stock", date: "2026-12-04",
+    chg: 3.56, chg_label: "+3.56%", price_label: "1,337,000원 · 엿새 연속", cause: "수출 최대(후속 블록)",
+    oneliner: "11월 반도체 수출이 역대 최대였고 메모리 수출 단가가 전월보다 D램 22% 올랐어요.",
+    spark: [1132000, 1136000, 1212000, 1277000, 1254000, 1216000, 1120000, 1098000, 1144000, 1183000, 1113000, 1085000, 1158000, 1030000, 1053000, 1110000, 1237000, 1260000, 1291000, 1337000],
+    created: "2026.12.04", file: "급등락/급등락_MARKET_2026.12.01.html"
+  },
   {
     asset: "NVDA", name: "NVIDIA", kind: "stock", date: "2026-12-03",
     chg: -3.16, chg_label: "-3.16%", price_label: "$151.72 · 장중 $149.22", cause: "규제 리스크",
