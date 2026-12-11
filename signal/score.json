@@ -1,14 +1,14 @@
 {
  "version": "v2",
- "generated": "2026-12-10 19:41 KST",
- "asof": "2026-12-09",
- "px": 7258.07,
- "dd": -7.17,
- "vix": 20.73,
- "hy_bp": 360,
- "fg": 28.8,
- "fg_live": 28.8,
- "score": 0,
+ "generated": "2026-12-11 20:43 KST",
+ "asof": "2026-12-10",
+ "px": 7046.57,
+ "dd": -9.88,
+ "vix": 26.23,
+ "hy_bp": 365,
+ "fg": 24.1,
+ "fg_live": 24.1,
+ "score": 2,
  "max": 14,
  "t1": 4,
  "t2": 8,
@@ -21,17 +21,17 @@
    "label": "하이일드 스프레드",
    "cond": "400bp 이상",
    "w": 3,
-   "value": 360.0,
+   "value": 365.0,
    "unit": "bp",
    "on": false,
-   "gap": 40.0
+   "gap": 35.0
   },
   {
    "key": "hy_turn",
    "label": "하이일드 스프레드 반전",
    "cond": "60일 고점에서 50bp 축소",
    "w": 3,
-   "value": 17.0,
+   "value": 12.0,
    "unit": "bp 축소",
    "on": false,
    "gap": null,
@@ -42,65 +42,53 @@
    "label": "고점 대비 하락",
    "cond": "-8% 이하",
    "w": 2,
-   "value": -7.2,
+   "value": -9.9,
    "unit": "%",
-   "on": false,
-   "gap": 0.8
+   "on": true,
+   "gap": -1.9
   },
   {
    "key": "drsi",
    "label": "일봉 RSI(14)",
    "cond": "35 이하",
    "w": 2,
-   "value": 43.6,
+   "value": 35.0,
    "unit": "",
    "on": false,
-   "gap": 8.6
+   "gap": 0.0
   },
   {
    "key": "fg",
    "label": "공포·탐욕 지수",
    "cond": "15 이하",
    "w": 2,
-   "value": 28.8,
+   "value": 24.1,
    "unit": "",
    "on": false,
-   "gap": 13.8
+   "gap": 9.1
   },
   {
    "key": "wrsi",
    "label": "주봉 RSI(14)",
    "cond": "40 이하",
    "w": 1,
-   "value": 45.4,
+   "value": 40.8,
    "unit": "",
    "on": false,
-   "gap": 5.4
+   "gap": 0.8
   },
   {
    "key": "ret20",
    "label": "20일 수익률",
    "cond": "-10% 이하",
    "w": 1,
-   "value": -4.7,
+   "value": -7.2,
    "unit": "%",
    "on": false,
-   "gap": 5.3
+   "gap": 2.8
   }
  ],
  "history": [
-  {
-   "date": "2025-11-25",
-   "px": 6765.88,
-   "score": 0,
-   "hy": 310.0,
-   "hy_turn": 10.0,
-   "dd": -1.8,
-   "drsi": 53.7,
-   "fg": 15.0,
-   "wrsi": 62.5,
-   "ret20": -1.8
-  },
   {
    "date": "2025-11-26",
    "px": 6812.61,
@@ -3225,13 +3213,25 @@
    "date": "2026-12-09",
    "px": 7258.07,
    "score": 0,
-   "hy": 360.0,
-   "hy_turn": 17.0,
+   "hy": 365.0,
+   "hy_turn": 12.0,
    "dd": -7.2,
    "drsi": 43.6,
-   "fg": 28.8,
-   "wrsi": 45.4,
+   "fg": 27.9,
+   "wrsi": 46.3,
    "ret20": -4.7
+  },
+  {
+   "date": "2026-12-10",
+   "px": 7046.57,
+   "score": 2,
+   "hy": 365.0,
+   "hy_turn": 12.0,
+   "dd": -9.9,
+   "drsi": 35.0,
+   "fg": 24.1,
+   "wrsi": 40.8,
+   "ret20": -7.2
   }
  ],
  "stale": [],
@@ -3239,19 +3239,19 @@
  "src": {
   "spx": {
    "name": "CBOE _SPX",
-   "last": "2026-12-09"
+   "last": "2026-12-10"
   },
   "vix": {
    "name": "CBOE _VIX",
-   "last": "2026-12-09"
+   "last": "2026-12-10"
   },
   "hy": {
    "name": "FRED BAMLH0A0HYM2",
-   "last": "2026-12-08"
+   "last": "2026-12-09"
   },
   "fg": {
    "name": "CNN F&G",
-   "last": "2026-12-10"
+   "last": "2026-12-11"
   }
  }
 }
