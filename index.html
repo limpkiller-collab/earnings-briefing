@@ -1444,7 +1444,13 @@ const EVENTS_DB = [
 // verdict: UP(상승)/DOWN(하락)/MIX(혼조) · month: 필터용 "YYYY년 M월" · issues: 이슈 수 · next_count: 다음 주 주요 일정 수
 // title: 보고서 제목(줄바꿈 없이 한 줄) — 카드 본문에 표시. 카드 상단은 주차+판정 배지만 노출
 const WEEKLY_REPORTS_DB = [
-  {week:"2026년 50주차", range:"12.07 ~ 12.12", month:"2026년 12월", issues:3, next_count:3, verdict:"DOWN", vlabel:"하락", title:"AI 데이터센터 자금 걱정에 지수가 밀렸어요.", oneliner:"S&P 500이 -3.16%, 나스닥이 -2.48% 내렸어요. 연준이 금리를 올리고 데이터센터 공사 중단 소식이 겹쳤어요.", created:"2026.12.13", file:"위클리리뷰/위클리리뷰_2026_50주차_2026.12.13.html"},
+  {
+    week: "2026년 50주차", range: "12.07 ~ 12.12", month: "2026년 12월",
+    issues: 3, next_count: 3, verdict: "DOWN", vlabel: "하락",
+    title: "AI 데이터센터 자금 걱정에 지수가 밀렸어요.",
+    oneliner: "S&P 500이 -3.16%, 나스닥이 -2.48% 내렸어요. 연준이 금리를 올리고 데이터센터 공사 중단 소식이 겹쳤어요.",
+    created: "2026.12.13", file: "위클리리뷰/위클리리뷰_2026_50주차_2026.12.13.html"
+  },
   {
     week: "2026년 49주차", range: "11.30 ~ 12.05", month: "2026년 12월",
     issues: 14, next_count: 8, verdict: "MIX", vlabel: "혼조",
