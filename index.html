@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.15";   // MU 프리뷰·NVDA 급등락 후속
+const LAST_UPDATED = "2026.12.16";   // 11월 PPI·급등락 후속 4건
 
 const REPORTS_DB = [
   {
@@ -927,6 +927,13 @@ const UPCOMING_DB = [
 // ----- 경제 지표 (macro-briefing 스킬이 갱신) -----
 // verdict: GOOD(시장 우호적)/BAD(비우호적)/NEUT(중립), vlabel: 한글 한 단어
 const MACRO_REPORTS_DB = [
+  {
+    id: "PPI", name: "생산자물가지수(PPI)", period: "2026년 11월", category: "물가", tier: 2,
+    report_date: "2026-12-15", created: "2026.12.16", verdict: "NEUT", vlabel: "혼조",
+    surprise: { text: "근원 +0.2%p", cls: "up" },
+    oneliner: "휘발유 급락에 전체는 -0.1%였지만 근원은 +0.4%로 예상의 두 배였어요.",
+    file: "경제지표/경제지표_PPI_2026.11_2026.12.15.html"
+  },
   {
     id: "CPI", name: "소비자물가지수(CPI)", period: "2026년 11월", category: "물가", tier: 3,
     report_date: "2026-12-10", created: "2026.12.11", verdict: "NEUT", vlabel: "부합",
@@ -1273,7 +1280,7 @@ const MACRO_UPCOMING_DB = [
   { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "12월 확정", date: "2026-12-19", estimated: false, utc: null, tier: 1, last_release: "2026-12-05" },
   { id: "CPI", name: "소비자물가지수(CPI)", short: "CPI", period: "12월", date: "2027-01-13", estimated: false, utc: "20270113T133000Z", tier: 3, last_release: "2026-12-10" },
   { id: "HOMESALES", name: "신규주택 판매", short: "주택판매", period: "11월", date: "2026-12-24", estimated: false, utc: "20261223T150000Z", tier: 1, last_release: "2026-12-10" },
-  { id: "PPI", name: "생산자물가지수(PPI)", short: "PPI", period: "11월", date: "2026-12-15", estimated: false, utc: "20261215T133000Z", tier: 2, last_release: "2026-11-13" },
+  { id: "PPI", name: "생산자물가지수(PPI)", short: "PPI", period: "12월", date: "2027-01-14", estimated: false, utc: "20270114T133000Z", tier: 2, last_release: "2026-12-15" },
   { id: "RETAIL", name: "소매판매", short: "소매판매", period: "11월", date: "2026-12-16", estimated: false, utc: "20261216T133000Z", tier: 2, last_release: "2026-11-17" },
   { id: "IMPORT", name: "수출입물가", short: "수출입물가", period: "11월", date: "2026-12-17", estimated: false, utc: "20261217T133000Z", tier: 1, last_release: "2026-11-17" },
   { id: "INDPRO", name: "산업생산", short: "산업생산", period: "11월", date: "2026-12-16", estimated: true, utc: null, tier: 1, last_release: "2026-11-17" },
@@ -1341,11 +1348,11 @@ const WATCH_DB = [
     "근원 전년 대비 2.9%가 더 올라가는지 — 9월 2.6%에서 두 달 만에 0.3%p 올랐어요",
     "가솔린 급락이 한 달짜리였는지 — 11월 -8.6%·에너지 -4.6%의 되돌림 여부를 봐요",
     "1월 28일 FOMC가 25bp를 올리는지 — 발표 뒤 확률이 74%에서 80%로 올랐어요"]},
-  { key: "PPI", name: "생산자물가지수(PPI) 11월", date: "2026-12-15", type: "m", items: [
-    "식품·에너지·거래서비스 제외 기준이 세 달 연속 +0.5%를 찍는지 — 이번 발표의 최대 쟁점이에요",
-    "근원 상품(식품·에너지 제외) +0.5%가 +0.2~0.4% 박스로 돌아오는지 — 기초 유기화학 +3.9%가 일회성인지",
-    "중간재 미가공품 -3.1%가 11월 최종수요 하락으로 이어지는지 — 9월의 전가 경로가 반대로 작동하는지",
-    "거래(유통) 마진 -0.2%가 한 번 더 마이너스로 가는지 — 기계·차량 도매 마진 -4.2%의 방향"]},
+  { key: "PPI", name: "생산자물가지수(PPI) 12월", date: "2027-01-14", type: "m", items: [
+    "식품·에너지·거래서비스 제외가 +0.3% 아래로 내려오는지 — 10·11월 모두 +0.4%예요",
+    "근원 상품 +0.4%가 더 낮아지는지 — 10월 +0.5%에서 내려왔어요",
+    "거래 마진 +0.8%가 다시 되돌려지는지 — 10월 -1.3%에서 반등했어요",
+    "중간 서비스 전년 대비 7.5%가 더 올라가는지 — 2022년 5월 이후 가장 큰 상승률이에요"]},
   { key: "ABBV", name: "AbbVie 2026 Q4 실적", date: "2027-01-29", type: "e", items: [
     "4분기 매출이 가이던스 약 $18.4B을 지키는지 — 연간 약 $67.8B의 마지막 조각이에요",
     "4분기 조정 EPS가 역산 가이던스 $3.83~3.87 안인지 — 컨센서스 $3.72보다 3~4% 높은 자리예요",
@@ -1425,19 +1432,19 @@ const WATCH_DB = [
 
 // 밸류에이션 스냅샷 (실적 보고서 발행 시 해당 종목 행 갱신 · KRW 종목은 원 단위 · eps는 조정 EPS 컨센서스)
 const VAL_DB = [
-  { ticker: "NVDA", price: 123.62, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
-  { ticker: "MU", price: 739.65, tgt: 1395, eps_cur: 175.09, eps_next: null, note: "12.15 조회(S&P Global 48명)" },
-  { ticker: "MSFT", price: 428.19, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
-  { ticker: "GOOGL", price: 266.59, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
-  { ticker: "AAPL", price: 332.67, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
-  { ticker: "PLTR", price: 175.89, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
-  { ticker: "KO", price: 93.43, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
-  { ticker: "ABBV", price: 286.58, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
-  { ticker: "O", price: 59.14, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
-  { ticker: "CRWV", price: 39.55, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 28.40, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
-  { ticker: "SMR", price: 2.78, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
-  { ticker: "000660", price: 1191000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
+  { ticker: "NVDA", price: 119.22, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
+  { ticker: "MU", price: 743.26, tgt: 1395, eps_cur: 175.09, eps_next: null, note: "12.15 조회(S&P Global 48명)" },
+  { ticker: "MSFT", price: 422.28, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
+  { ticker: "GOOGL", price: 262.57, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
+  { ticker: "AAPL", price: 327.68, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
+  { ticker: "PLTR", price: 177.96, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
+  { ticker: "KO", price: 93.33, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
+  { ticker: "ABBV", price: 280.53, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
+  { ticker: "O", price: 58.49, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
+  { ticker: "CRWV", price: 41.24, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
+  { ticker: "IONQ", price: 29.76, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "SMR", price: 2.72, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
+  { ticker: "000660", price: 1155000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
 // 기업 이벤트 (실적발표 제외 · macro-briefing 월간 갱신 때 함께 확인 · estimated=보도 기준 예상)
@@ -1587,6 +1594,34 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-16",
+    chg: 4.79, chg_label: "+4.79%", price_label: "$29.76", cause: "업종 반등",
+    oneliner: "리게티 등 양자컴퓨팅주가 함께 올랐어요. 회사 단독 뉴스는 없었어요.",
+    spark: [24.84, 23.48, 22.71, 20.72, 23.34, 22.4, 23.54, 24.97, 26.26, 27.89, 28.79, 34.64, 30.99, 31.21, 31.05, 32.17, 30.02, 29.0, 28.4, 29.76],
+    created: "2026.12.16", file: "급등락/급등락_MARKET_2026.12.11.html"
+  },
+  {
+    asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2026-12-16",
+    chg: 4.27, chg_label: "+4.27%", price_label: "$41.24", cause: "신규 매수의견",
+    oneliner: "뉴스트리트가 목표가 75달러로 매수 의견을 냈어요. 3거래일 하락을 끊었어요.",
+    spark: [49.89, 47.83, 44.91, 39.51, 48.33, 42.61, 42.57, 44.15, 47.96, 51.03, 52.11, 54.62, 47.94, 45.23, 44.87, 46.94, 43.93, 40.75, 39.55, 41.24],
+    created: "2026.12.16", file: "급등락/급등락_MARKET_2026.12.11.html"
+  },
+  {
+    asset: "NVDA", name: "NVIDIA", kind: "stock", date: "2026-12-16",
+    chg: -3.56, chg_label: "-3.56%", price_label: "$119.22", cause: "조사 우려",
+    oneliner: "의회 조사 우려 속에 125달러 지지선이 깨졌어요. 2025년 5월 이후 최저 종가예요.",
+    spark: [155.46, 150.96, 145.98, 125.53, 165.05, 155.38, 149.3, 150.49, 152.55, 156.67, 151.72, 150.57, 138.81, 130.87, 129.86, 132.82, 125.57, 127.53, 123.62, 119.22],
+    created: "2026.12.16", file: "급등락/급등락_MARKET_2026.12.11.html"
+  },
+  {
+    asset: "000660", name: "SK하이닉스", kind: "stock", date: "2026-12-15",
+    chg: -3.02, chg_label: "-3.02%", price_label: "1,155,000원", cause: "외국인 매도",
+    oneliner: "외국인이 8거래일째 팔았고 자사주 매입은 끝나가요. 장중 6.4%까지 밀렸어요.",
+    spark: [1144000, 1183000, 1113000, 1085000, 1158000, 1030000, 1053000, 1110000, 1237000, 1260000, 1291000, 1337000, 1253000, 1234000, 1270000, 1229000, 1268000, 1165000, 1191000, 1155000],
+    created: "2026.12.16", file: "급등락/급등락_000660_2026.12.11.html"
+  },
   {
     asset: "NVDA", name: "NVIDIA", kind: "stock", date: "2026-12-15",
     chg: -3.07, chg_label: "-3.07%", price_label: "$123.62", cause: "업종 약세",
