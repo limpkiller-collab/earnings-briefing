@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palantir 2026 Q3 실적브리핑</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<!--theme--><script>try{var t=localStorage.getItem('mb-theme');if(t=='light'||t=='dark')document.documentElement.dataset.theme=t}catch(e){}</script><!--/theme-->
+<style>
+:root{
+  --blue:#3182F6; --blue-bg:#E8F3FF;
+  --green:#00B26B; --green-bg:#E3F4EA;
+  --red:#F04452; --red-bg:#FEECEE;
+  --amber:#FF9500; --amber-bg:#FFF4E3;
+  --g900:#191F28; --g700:#333D4B; --g600:#4E5968; --g500:#6B7684; --g400:#8B95A1;
+  --g200:#E5E8EB; --g100:#F2F4F6; --g50:#F9FAFB;
+  --surface:#fff; --bg:#F2F4F6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--g900);
+  font-family:'Pretendard','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.7;letter-spacing:-0.02em;word-break:keep-all}
+.page{max-width:640px;margin:0 auto;min-height:100vh}
+.page.v3{background:var(--bg)}
+.gnb{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--g200);
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.gnb .brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.gnb .brand .dot{width:20px;height:20px;border-radius:6px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:11px}
+.gnb a{font-size:13.5px;color:var(--g500);text-decoration:none;font-weight:600}
+.body.v3{padding:24px 16px 72px;display:flex;flex-direction:column;gap:14px}
+.meta{font-size:12.5px;color:var(--g400);font-weight:600}
+h1{font-size:25px;font-weight:800;line-height:1.3;letter-spacing:-0.035em;text-wrap:balance}
+b{font-weight:800}
+a{color:var(--blue)}
+.up{color:var(--green)} .down{color:var(--red)}
+svg .cl{font:600 12px Pretendard,sans-serif;fill:#8B95A1}
+svg .cv{font:800 12.5px Pretendard,sans-serif;fill:#333D4B}
+svg .ax{font:600 11.5px Pretendard,sans-serif;fill:#B0B8C1}
+/* ── v3 카드 ── */
+.c3{background:var(--surface);border:1px solid var(--g200);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.c3 svg{display:block;width:100%;height:auto}
+.q3{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+.big3{font-size:28px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.c3 p{font-size:15px;line-height:1.7;color:var(--g600)}
+.c3 p b,.rows3 b,.grp3 b,.note3 b{color:var(--g900)}
+.c3 p.lead3{font-size:17px;font-weight:700;color:var(--g900);line-height:1.5}
+.h3{font-size:13px;font-weight:700;color:var(--g900)}
+.pill3{align-self:flex-start;font-size:12.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 12px}
+.pill3.g{background:var(--g100);color:var(--g600)}
+/* 수치 칸 (3~4칸) */
+.kv3{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g200);border-radius:12px;overflow:hidden;border:1px solid var(--g200)}
+.kv3.n3{grid-template-columns:repeat(3,1fr)}
+.kv3>div{background:var(--surface);padding:10px 6px;text-align:center;min-width:0}
+.kv3 span{display:block;font-size:11.5px;color:var(--g400)}
+.kv3 b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.kv3 em{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:400px){.kv3,.kv3.n3{grid-template-columns:1fr 1fr}}
+/* 결과 2칸 (경제지표·실적) */
+.res3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res3>div{background:var(--g50);border-radius:14px;padding:12px 14px;min-width:0}
+.res3 span{display:block;font-size:12.5px;color:var(--g400)}
+.res3 b{display:block;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums}
+.res3 em{font-style:normal;font-size:12.5px;color:var(--g600);font-variant-numeric:tabular-nums}
+/* 전후 비교 막대: 막대 길이 = --v × 0.8% (값 100이 칸의 80%) */
+.ba3{display:flex;flex-direction:column;gap:12px;background:var(--g50);border-radius:14px;padding:14px}
+.ba3 .r{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center}
+.ba3 .r>span{font-size:13px;font-weight:700;color:var(--g600)}
+.ba3 .bars{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ba3 .b{display:flex;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--g400)}
+.ba3 .b i{display:block;height:10px;border-radius:5px;background:var(--g200);min-width:3px;flex:none;width:calc(var(--v)*0.8%)}
+.ba3 .b.a{color:var(--g900);font-weight:700}
+.ba3 .b.a i{background:var(--g400)}
+.ba3 .r.key>span,.ba3 .r.key .b.a{color:var(--blue)}
+.ba3 .r.key .b.a i{background:var(--blue)}
+.ba3 .lg{display:flex;gap:14px;font-size:12px;color:var(--g400)}
+.ba3 .lg i{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:5px;vertical-align:-1px;background:var(--g200)}
+.ba3 .lg .a i{background:var(--blue)}
+/* 라벨 행 */
+.rows3{display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.6;color:var(--g600)}
+.rows3>div{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.rows3 span{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--g100);color:var(--g600);white-space:nowrap}
+.rows3 .key span{background:var(--blue);color:#fff}
+/* 일정 */
+.dates3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dates3>div{background:var(--g50);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--g600);line-height:1.5;min-width:0}
+.dates3 b{display:block;color:var(--g900);font-variant-numeric:tabular-nums}
+/* 내 종목 그룹 */
+.grp3{display:flex;flex-direction:column;border-top:1px solid var(--g200)}
+.grp3>div{padding:10px 0;border-bottom:1px solid var(--g200);display:flex;flex-direction:column;gap:2px}
+.grp3>div:last-child{border-bottom:0;padding-bottom:0}
+.grp3 .gh{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:700}
+.grp3 .gh em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grp3 .gd{font-size:13.5px;color:var(--g600);line-height:1.55;font-variant-numeric:tabular-nums}
+.note3{font-size:13.5px;color:var(--g600);background:var(--g50);border-radius:12px;padding:10px 12px;line-height:1.6}
+/* 자세히 보기 (차트·표만, 해설 문단 없음) */
+.more3{background:var(--surface);border:1px solid var(--g200);border-radius:18px;padding:14px 18px}
+.more3>summary{cursor:pointer;color:var(--blue);font-weight:700;font-size:14px}
+.more3>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.more3 .in{display:flex;flex-direction:column;gap:14px;padding-top:14px}
+.more3 svg{display:block;width:100%;height:auto}
+.more3 .h3{margin-bottom:-6px}
+.twrap{overflow-x:auto}
+.htable{width:100%;border-collapse:collapse;font-size:13.5px}
+.htable th{color:var(--g400);font-size:12px;font-weight:700;padding:8px;text-align:right;border-bottom:1px solid var(--g200);white-space:nowrap}
+.htable th:first-child,.htable td:first-child{text-align:left}
+.htable td{padding:8px;border-bottom:1px solid var(--g200);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.htable td.w{white-space:normal;text-align:left;color:var(--g600)}
+.disclaimer{margin-top:20px;padding-top:18px;border-top:1px solid var(--g200);font-size:12px;color:var(--g400);line-height:1.7}
+/* ── v3 2단계 추가(실적·프리뷰·구루) ── */
+svg .s-lab{font-size:12.5px;fill:var(--g400);font-weight:600}
+svg .s-val{font-size:13px;fill:var(--g900);font-weight:800}
+svg .s-yoy{font-size:12px;fill:var(--green);font-weight:800}
+/* 성적표: 실제 vs 예상 */
+.score3{display:flex;flex-direction:column;border-top:1px solid var(--g200)}
+.score3>div{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--g200);font-size:14px;font-variant-numeric:tabular-nums}
+.score3.n2>div{grid-template-columns:1fr auto}
+.score3 span{color:var(--g600)}
+.score3 span small{display:block;font-size:12px;color:var(--g400)}
+.score3 b{font-size:16px}
+.score3 em{font-style:normal;font-weight:700;font-size:13px;min-width:4.2em;text-align:right;color:var(--blue)}
+.score3 em.down{color:var(--red)}
+.line3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--g50);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--g600)}
+.line3 b{font-variant-numeric:tabular-nums}
+.line3 b.big{font-size:18px;color:var(--g900)}
+/* 좋았던 것(+) / 아쉬운 것(−) */
+.pm3{display:flex;flex-direction:column;gap:7px;list-style:none;font-size:14.5px;line-height:1.6;color:var(--g600)}
+.pm3 li{display:grid;grid-template-columns:18px 1fr;gap:6px}
+.pm3 li::before{font-weight:800}
+.pm3.good li::before{content:"+";color:var(--green)}
+.pm3.bad li::before{content:"−";color:var(--red)}
+.pm3 b{color:var(--g900)}
+.ba3 .r.bad>span,.ba3 .r.bad .b.a{color:var(--red)}
+.ba3 .r.bad .b.a i{background:var(--red)}
+/* 인용 */
+.quote3{padding:12px 14px;background:var(--g50);border-radius:12px;font-size:15.5px;font-weight:700;line-height:1.55}
+.quote3 cite{display:block;font-style:normal;font-weight:500;font-size:12.5px;color:var(--g400);margin-top:2px}
+/* 좌우 막대: 막대 길이 = --v % (최대 절댓값이 50) */
+.dv3{display:flex;flex-direction:column;gap:9px;background:var(--g50);border-radius:14px;padding:14px}
+.dv3 .r{display:grid;grid-template-columns:86px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.dv3 .r>span{font-weight:700;color:var(--g600)}
+.dv3 .ax{position:relative;height:12px}
+.dv3 .ax::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--g200)}
+.dv3 .ax i{position:absolute;top:0;height:12px;border-radius:4px;width:calc(var(--v)*1%)}
+.dv3 .ax .p{left:50%;background:var(--green)}
+.dv3 .ax .n{right:50%;background:var(--red)}
+.dv3 .ax .rng{left:calc(50% - var(--v)*1%);width:calc(var(--v)*2%);border:2px dashed var(--blue);box-sizing:border-box}
+.dv3 em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap}
+.dv3 .r.key>span,.dv3 .r.key em{color:var(--blue)}
+/* 번호 목록(확인할 것) */
+.chk3{list-style:none;counter-reset:c;display:flex;flex-direction:column;border-top:1px solid var(--g200)}
+.chk3 li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--g200);font-size:14.5px;line-height:1.6;color:var(--g600)}
+.chk3 li:last-child{border-bottom:0;padding-bottom:0}
+.chk3 li::before{content:counter(c);font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.chk3 b{color:var(--g900);display:block}
+/* 포지션 표(구루) */
+.pos3{display:flex;flex-direction:column;border-top:1px solid var(--g200)}
+.pos3>div{display:grid;grid-template-columns:74px 44px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--g200);font-size:14px;color:var(--g600)}
+.pos3 b{color:var(--g900)}
+.pos3 em{font-style:normal;font-weight:800}
+/* 구루 업데이트 블록 · 인물 소개(자세히 보기 안) */
+.gup-wrap:empty{display:none}
+.gup{background:var(--blue-bg);border-radius:16px;padding:16px 18px}
+.gup+.gup{margin-top:10px}
+.gup .gh{font-size:13px;font-weight:800;color:var(--blue);margin-bottom:4px}
+.gup .gt{font-size:15.5px;font-weight:800;color:var(--g900);line-height:1.55}
+.gup ul{list-style:none;margin-top:6px}
+.gup li{font-size:14.5px;color:var(--g700);line-height:1.65;padding:3px 0 3px 14px;position:relative}
+.gup li:before{content:"";position:absolute;left:2px;top:13px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.profile .ph{font-size:13px;font-weight:700;color:var(--g900);margin-bottom:10px}
+.pf-top{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pf-av{flex:0 0 48px;height:48px;border-radius:50%;background:var(--blue-bg);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:14px}
+.pf-nm{font-size:16px;font-weight:800;line-height:1.35}
+.pf-nm small{font-size:12.5px;color:var(--g400);font-weight:600;margin-left:4px}
+.pf-role{font-size:13px;color:var(--g500);font-weight:600;line-height:1.5}
+.pf-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pf-tags span{font-size:12px;font-weight:700;color:var(--g600);background:var(--g100);padding:4px 10px;border-radius:20px}
+.pf-li{list-style:none}
+.pf-li li{font-size:13.5px;color:var(--g600);line-height:1.6;padding:8px 0;border-top:1px solid var(--g200)}
+.pf-li li b{color:var(--g900)}
+/*<!--rnav-css-->*/
+.rnav{display:flex;gap:8px;margin-top:36px;align-items:stretch}
+.rnav a{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:var(--g50);border-radius:14px;padding:10px 12px;text-decoration:none;color:inherit;transition:.12s}
+.rnav a:hover{background:var(--g100)}
+.rnav a.next{flex-direction:row-reverse;text-align:right}
+.rnav .av{width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--g200);overflow:hidden;display:grid;place-items:center;flex:0 0 auto;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.rnav .av img{width:62%;height:62%;object-fit:contain;display:block;border-radius:4px}
+.rnav .av.mono{background:var(--g600);border-color:transparent}
+.rnav .mid{min-width:0;flex:1}
+.rnav .rl{font-size:10.5px;color:var(--g400);font-weight:700;line-height:1.3}
+.rnav .rt{font-size:13px;font-weight:800;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.rnav .rs{font-size:11.5px;color:var(--g500);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rnav .tx.BEAT,.rnav .tx.GOOD,.rnav .tx.UPM,.rnav .tx.UP{color:var(--green)}
+.rnav .tx.MISS,.rnav .tx.BAD,.rnav .tx.DOWNM,.rnav .tx.DOWN{color:var(--red)}
+.rnav .tx.MIXED,.rnav .tx.NEUT,.rnav .tx.MIX{color:var(--amber)}
+.rnav .tx.PREV{color:var(--blue)}
+.rnav a.off{opacity:.45;pointer-events:none}
+.rnav a.off .av{background:transparent;border-style:dashed}
+/*<!--/rnav-css-->*/
+/*<!--mtab-css-->*/
+@media(max-width:600px){
+  .htable:has(td.w){display:block;font-size:14px}
+  .htable:has(td.w) tbody,.htable:has(td.w) tr{display:block}
+  .htable:has(td.w) tr:first-child:has(th){display:none}
+  .htable:has(td.w) tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:11px 2px;border-bottom:1px solid var(--g100)}
+  .htable:has(td.w) tr:last-child{border-bottom:0}
+  .htable:has(td.w) td{display:inline;padding:0;border:0;white-space:normal}
+  .htable:has(td.w) td:first-child{flex:1 1 auto;min-width:0;font-size:14px;color:var(--g900);font-weight:700;text-align:left}
+  .htable:has(td.w) td.a{font-size:15px;font-weight:800;text-align:right;white-space:nowrap}
+  .htable:has(td.w) td:not(:first-child):not(.a):not(.w){font-size:12.5px;font-weight:700;white-space:nowrap;text-align:right}
+  .htable:has(td.w) td[data-h]::before{content:attr(data-h);font-size:10.5px;color:var(--g400);font-weight:600;margin-right:3px;letter-spacing:0}
+  .htable:has(td.w) td.w{flex-basis:100%;width:100%;font-size:13px;color:var(--g500);font-weight:500;line-height:1.55;margin-top:3px;text-align:left}
+  .htable:has(td.w) tr.new{background:var(--blue-bg);border-radius:10px;padding:11px 10px}
+  .htable:has(td.w) tr.new td{background:transparent}
+}
+/*<!--/mtab-css-->*/
+/*<!--dark-css-->*/
+:root{--surface:#fff;--bg:#F2F4F6;color-scheme:light dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--blue:#4593FC;--blue-bg:#1B2A44;--green:#1FC48A;--green-bg:#12332A;--red:#F6606C;--red-bg:#3A1E24;
+    --amber:#FFAA33;--amber-bg:#3A2C14;--g900:#F2F4F6;--g700:#D5DAE0;--g600:#B0B8C1;--g500:#8B95A1;--g400:#6B7684;
+    --g200:#333A44;--g100:#262B33;--g50:#1E2228;--surface:#17171C;--bg:#0F1013}
+  :where(:root:not([data-theme="light"])) body{background:var(--bg)}
+  :where(:root:not([data-theme="light"])) .page,:where(:root:not([data-theme="light"])) .gnb{background:var(--surface)}
+  /* SVG 차트: 회색 격자·라벨·선을 다크 톤으로 */
+  :where(:root:not([data-theme="light"])) svg .cl,:where(:root:not([data-theme="light"])) svg .ax{fill:#8B95A1}
+  :where(:root:not([data-theme="light"])) svg .cv{fill:#D5DAE0}
+  :where(:root:not([data-theme="light"])) svg [stroke="#EDEFF2"]{stroke:#2A2F36}
+  :where(:root:not([data-theme="light"])) svg [stroke="#D1D6DB"]{stroke:#3A414B}
+  :where(:root:not([data-theme="light"])) svg [stroke="#4E5968"]{stroke:#B0B8C1}
+  :where(:root:not([data-theme="light"])) svg [fill="#F2F4F6"]{fill:#1F2329}
+  :where(:root:not([data-theme="light"])) svg [fill="#E5E8EB"]{fill:#333A44}
+  :where(:root:not([data-theme="light"])) svg [fill="#fff"]{fill:#17171C}
+  :where(:root:not([data-theme="light"])) svg [stroke="#fff"]{stroke:#17171C}
+  :where(:root:not([data-theme="light"])) svg [fill="#333D4B"],:where(:root:not([data-theme="light"])) svg [fill="#191F28"],:where(:root:not([data-theme="light"])) svg [fill="#4E5968"]{fill:#D5DAE0}
+  :where(:root:not([data-theme="light"])) svg [stroke="#191F28"],:where(:root:not([data-theme="light"])) svg [stroke="#333D4B"]{stroke:#B0B8C1}
+}
+:root[data-theme="dark"]{--blue:#4593FC;--blue-bg:#1B2A44;--green:#1FC48A;--green-bg:#12332A;--red:#F6606C;--red-bg:#3A1E24;
+    --amber:#FFAA33;--amber-bg:#3A2C14;--g900:#F2F4F6;--g700:#D5DAE0;--g600:#B0B8C1;--g500:#8B95A1;--g400:#6B7684;
+    --g200:#333A44;--g100:#262B33;--g50:#1E2228;--surface:#17171C;--bg:#0F1013}
+  :where(:root[data-theme="dark"]) body{background:var(--bg)}
+  :where(:root[data-theme="dark"]) .page,:where(:root[data-theme="dark"]) .gnb{background:var(--surface)}
+  /* SVG 차트: 회색 격자·라벨·선을 다크 톤으로 */
+  :where(:root[data-theme="dark"]) svg .cl,:where(:root[data-theme="dark"]) svg .ax{fill:#8B95A1}
+  :where(:root[data-theme="dark"]) svg .cv{fill:#D5DAE0}
+  :where(:root[data-theme="dark"]) svg [stroke="#EDEFF2"]{stroke:#2A2F36}
+  :where(:root[data-theme="dark"]) svg [stroke="#D1D6DB"]{stroke:#3A414B}
+  :where(:root[data-theme="dark"]) svg [stroke="#4E5968"]{stroke:#B0B8C1}
+  :where(:root[data-theme="dark"]) svg [fill="#F2F4F6"]{fill:#1F2329}
+  :where(:root[data-theme="dark"]) svg [fill="#E5E8EB"]{fill:#333A44}
+  :where(:root[data-theme="dark"]) svg [fill="#fff"]{fill:#17171C}
+  :where(:root[data-theme="dark"]) svg [stroke="#fff"]{stroke:#17171C}
+  :where(:root[data-theme="dark"]) svg [fill="#333D4B"],:where(:root[data-theme="dark"]) svg [fill="#191F28"],:where(:root[data-theme="dark"]) svg [fill="#4E5968"]{fill:#D5DAE0}
+  :where(:root[data-theme="dark"]) svg [stroke="#191F28"],:where(:root[data-theme="dark"]) svg [stroke="#333D4B"]{stroke:#B0B8C1}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+/*theme-scoped*/
+
+/*<!--/dark-css-->*/
+/*<!--rd-css-->*/
+body{word-break:keep-all;overflow-wrap:break-word}
+h1,.sec-head .l1,.sec-head .l2,.sub-head{text-wrap:balance}
+p,li,.tlx,.wp-a,.witem .tx{text-wrap:pretty}
+.body p,.body-p{line-height:1.85}
+.body>p,section>p,p.body-p{margin-bottom:22px}
+p.rd-s{margin-top:-6px}
+section{padding-top:56px}
+.sub-head{margin-top:40px}
+mark{padding:1px 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 가로 스크롤 카드 */
+.hs{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch;list-style:none;
+  margin-top:14px!important;margin-bottom:0!important;padding-top:2px;padding-bottom:4px;grid-template-columns:none!important;background:none!important;border-radius:0!important}
+.hs::-webkit-scrollbar{display:none}
+.hs>.hs-i{flex:0 0 var(--hs-w,min(calc(100vw - 76px),318px))!important;min-width:0;scroll-snap-align:start;margin:0!important;
+  background:var(--g50);border:1px solid var(--g100);border-radius:16px;padding:18px 18px 16px!important;
+  display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.7;color:var(--g700);white-space:normal}
+.hs>.hs-i::before{display:none!important}
+.hs.wide>.hs-i{--hs-w:min(calc(100vw - 64px),356px)}
+/* 2열 그리드(.pros-cons) 안에서 가로 스크롤 카드가 칸을 밀어내 가로 스크롤을 만드는 문제 — 그리드 아이템 min-width:auto 해제 (2026-11-11) */
+.pros-cons>div{min-width:0}
+.pros-cons .hs{max-width:100%}
+.hs-i .rd-h{display:block;font-size:15.5px;font-weight:800;line-height:1.45;color:var(--g900)}
+.hs-i .rd-x{display:block;font-size:14px;color:var(--g600);line-height:1.7}
+.hs-i .rd-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--blue-bg);color:var(--blue);font-size:12.5px;font-weight:800}
+/* 카드 종류별 보정 */
+.hs>.tli{flex-direction:column}
+.hs>.tli .tld{flex:none;text-align:left;display:flex;align-items:baseline;gap:6px}
+.hs>.tli .tlt{font-size:15.5px;line-height:1.45}
+.hs>.tli .tlx{font-size:14px;line-height:1.7}
+.hs>.wp{flex-direction:column}
+.hs>.wp .wp-badge{align-self:flex-start;margin:0}
+.hs>.wp .wp-q{font-size:15px;line-height:1.5}
+.hs>.wp .wp-a{font-size:14px;line-height:1.7;margin-top:4px}
+.hs>.witem{flex-direction:column;border-bottom:1px solid var(--g100)}
+.hs>.witem .tx{font-size:15px;font-weight:700;color:var(--g900)}
+.hs>.witem .tx small{font-size:13.5px;font-weight:500;color:var(--g500);line-height:1.65;margin-top:6px}
+.hs>.cause.main{background:var(--blue-bg);border-color:transparent}
+.hs>.cause p{font-size:14px;line-height:1.7}
+.hs>.wgrp{background:var(--surface,#fff);border:1px solid var(--g200)}
+.hs>.wgrp .wh{flex-wrap:wrap;line-height:1.45}
+.hs>.wgrp .wh .wd{margin-left:0;flex-basis:100%;font-weight:600;color:var(--g400)}
+.hs>.wgrp ul{gap:10px}
+.hs>.stock-g{background:var(--surface,#fff);border:1px solid var(--g200)}
+.wgrp.rd-flat{border:0;padding:0;margin:28px 0 8px;background:none}
+.wgrp.rd-flat>.wh{font-size:17px}
+/* 카운터·버튼 */
+.hs-nav{display:flex;align-items:center;gap:10px;margin:10px 0 18px;font-size:12.5px;font-weight:700;color:var(--g400)}
+.hs-nav .bar{flex:1;height:3px;border-radius:2px;background:var(--g100);overflow:hidden}
+.hs-nav .bar i{display:block;height:100%;background:var(--g400);border-radius:2px;transition:width .15s}
+.hs-nav .cnt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hs-nav .cnt b{color:var(--g900)}
+.hs-nav button{width:30px;height:30px;border-radius:50%;border:1px solid var(--g200);background:var(--surface,#fff);color:var(--g600);
+  font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs-nav button:disabled{opacity:.35;cursor:default}
+.hs-nav .hint{white-space:nowrap}
+@media(hover:none){.hs-nav button{display:none}}
+@media(max-width:600px){section{padding-top:48px}.body>p,section>p,p.body-p{margin-bottom:20px}}
+/* ④ 긴 카드 접기·펼치기 */
+.hs>.hs-i.rd-clamp{max-height:var(--rd-clamp,300px);overflow:hidden;position:relative;padding-bottom:44px!important}
+.hs>.hs-i.rd-clamp.rd-open{max-height:none}
+.hs.rd-has-open{align-items:flex-start}
+.rd-more{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;
+  border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:800;color:var(--blue);border-radius:0 0 16px 16px;
+  background:linear-gradient(to bottom,transparent,var(--rd-card,var(--g50)) 55%)}
+.hs-i.rd-open .rd-more{height:auto;padding:10px 0 12px;background:none}
+.hs>.wgrp,.hs>.stock-g{--rd-card:var(--surface,#fff)}
+.hs>.cause.main{--rd-card:var(--blue-bg)}
+/* ⑤ 목차 칩 + 읽기 진행 바 */
+.rd-toc{position:sticky;top:var(--rd-gnb,57px);z-index:9;background:var(--surface,#fff);border-bottom:1px solid var(--g100)}
+.rd-toc .rd-prog{position:absolute;left:0;top:0;height:2px;background:var(--blue);width:0;transition:width .1s linear}
+.rd-toc .rd-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 28px}
+.rd-toc .rd-chips::-webkit-scrollbar{display:none}
+.rd-toc a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--g500);background:var(--g100);border-radius:20px;padding:6px 12px;text-decoration:none;white-space:nowrap;transition:.15s}
+.rd-toc a.on{background:var(--blue);color:#fff}
+.rd-anchor{scroll-margin-top:calc(var(--rd-gnb,57px) + 64px)}
+/* ⑥ 출처 접기 */
+.source-note.rd-src{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.rd-src-btn{border:0;background:var(--g100);color:var(--g500);font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px;cursor:pointer}
+.source-note.rd-src .rd-src-body{display:none}
+.source-note.rd-src.rd-open .rd-src-body{display:block}
+/* ⑦ 모바일 KPI 2열 */
+@media(max-width:600px){
+  .rd-toc .rd-chips{padding:9px 20px}
+  .kpis{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .kpis .kpi{padding:13px 14px}
+  .kpis .kpi .l{font-size:12px}
+  .kpis .kpi .v{font-size:20px}
+  .kpis .kpi .d{font-size:11.5px;line-height:1.45}
+}
+/*<!--/rd-css-->*/
+</style>
+</head>
+<body>
+<div class="page v3">
+<div class="gnb">
+  <div class="brand"><span class="dot">📊</span> 실적브리핑</div>
+  <a href="../index.html">← 아카이브</a>
+</div>
+<div class="body v3">
+<div class="meta">2026.12.18 (한국시간) · 마이크론(MU) · FY2027 1분기 (2026.09~12.03)</div>
+<h1>매출과 이익이 예상을 넘었고 전망도 올렸어요. 그래도 시간외 주가는 내렸어요.</h1>
+
+<div class="c3">
+  <span class="q3">성적표</span>
+  <span class="pill3">예상 상회</span>
+  <div class="score3">
+    <div><span>매출<small>예상 $62.16B</small></span><b>$63.61B</b><em>+2.3%</em></div>
+    <div><span>조정 주당순이익(EPS)<small>예상 $38.44</small></span><b>$39.93</b><em>+3.9%</em></div>
+    <div><span>2분기 매출 전망<small>예상 $67.4B</small></span><b>$68.0B</b><em>+0.9%</em></div>
+    <div><span>2분기 EPS 전망<small>예상 $42.24</small></span><b>$43.50</b><em>+3.0%</em></div>
+  </div>
+  <div class="h3">분기 매출($M)과 전년 대비 성장률</div>
+  <svg viewBox="0 0 700 262" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="215" x2="670" y2="215" stroke="#E5E8EB" stroke-width="1"/><rect x="75" y="177.5" width="56" height="37.5" fill="#B8D5FB" rx="6"/><text x="103" y="168.5" text-anchor="middle" class="s-val">13,643</text><text x="103" y="153.5" text-anchor="middle" class="s-yoy">+57%</text><text x="103" y="238" text-anchor="middle" class="s-lab">FY26 Q1</text><rect x="201" y="149.4" width="56" height="65.6" fill="#A3C9FA" rx="6"/><text x="229" y="140.4" text-anchor="middle" class="s-val">23,860</text><text x="229" y="125.4" text-anchor="middle" class="s-yoy">+196%</text><text x="229" y="238" text-anchor="middle" class="s-lab">FY26 Q2</text><rect x="327" y="101.0" width="56" height="114.0" fill="#7BB0F8" rx="6"/><text x="355" y="92.0" text-anchor="middle" class="s-val">41,456</text><text x="355" y="77.0" text-anchor="middle" class="s-yoy">+346%</text><text x="355" y="238" text-anchor="middle" class="s-lab">FY26 Q3</text><rect x="453" y="65.8" width="56" height="149.2" fill="#5497F7" rx="6"/><text x="481" y="56.8" text-anchor="middle" class="s-val">54,229</text><text x="481" y="41.8" text-anchor="middle" class="s-yoy">+379%</text><text x="481" y="238" text-anchor="middle" class="s-lab">FY26 Q4</text><rect x="579" y="40.0" width="56" height="175.0" fill="#3182F6" rx="6"/><text x="607" y="31.0" text-anchor="middle" class="s-val">63,613</text><text x="607" y="16.0" text-anchor="middle" class="s-yoy">+366%</text><text x="607" y="238" text-anchor="middle" class="s-lab">FY27 Q1</text></svg>
+  <p><b>D램이 $46.5B로 매출의 73%</b>를 채웠고 가격이 약 10% 올랐어요. 낸드는 출하량이 줄었지만 가격이 20%대 초반 올라 매출이 18% 늘었어요.</p>
+  <div class="line3"><span>발표 후 시간외 주가 (정규장 $859.81)</span><b class="down">$808.00 (-6.0%)</b></div>
+</div><!--/c3-->
+
+<div class="c3">
+  <span class="q3">좋았던 것과 아쉬운 것</span>
+  <ul class="pm3 good">
+    <li><span><b>마진 방어</b> 조정 매출총이익률 87.0%로 회사 전망 86.25%를 넘겼고, 2분기도 약 87%를 제시했어요.</span></li>
+    <li><span><b>현금</b> 조정 잉여현금흐름 $36.5B, 마진 57.4%예요. 현금과 투자자산은 $119.2B로 불었어요.</span></li>
+    <li><span><b>재고</b> 재고일수가 115일로 한 분기에 14일 줄었어요.</span></li>
+  </ul>
+  <div class="h3">전 분기 대비 매출 성장률</div>
+  <div class="ba3">
+    <div class="r"><span>4분기</span><div class="bars"><div class="b a" style="--v:100"><i></i>+30.8%</div></div></div>
+    <div class="r bad"><span>1분기</span><div class="bars"><div class="b a" style="--v:56.2"><i></i>+17.3%</div></div></div>
+  </div><!--/ba3-->
+  <ul class="pm3 bad">
+    <li><span><b>가격 상승 둔화</b> D램 가격 상승 폭이 직전 분기 10%대 후반에서 약 10%로 낮아졌어요.</span></li>
+    <li><span><b>낸드 출하 감소</b> 낸드는 출하량이 한 자릿수 초반 줄었고, 가격 인상이 매출을 끌어올렸어요.</span></li>
+    <li><span><b>투자 부담</b> 이번 분기 순투자는 $11.7B이고, 하반기는 상반기 약 $24B보다 커져요.</span></li>
+  </ul>
+</div><!--/c3-->
+
+<div class="c3">
+  <span class="q3">어닝콜</span>
+  <div class="quote3">"2027년 HBM은 가격과 물량까지 확정돼 모두 팔렸습니다."<cite>산제이 메로트라 최고경영자 · 준비된 발언 · 국문 번역</cite></div>
+  <div class="rows3">
+    <div><span>수급</span><div>D램 수급이 2027~2028년에도 <b>빠듯하다</b>고 했어요.</div></div>
+    <div><span>고객 계약</span><div>다년 인수 확약 방식의 전략 고객 계약이 29건이고, 남은 이행 금액은 약 $172B이에요.</div></div>
+    <div><span>주주 환원</span><div>자사주 한도를 $36B 늘렸고, 12월 9일 매입을 시작해 약 $19B를 샀어요.</div></div>
+  </div>
+  <div class="note3">⏳ 질의응답은 아직 확인하지 못했어요. 준비된 발언 기준이고, 확인되는 대로 이 카드를 보완할게요.</div>
+</div><!--/c3-->
+
+<div class="c3">
+  <span class="q3">앞으로</span>
+  <p class="lead3">성장 논지는 이어지고, 가격 상승 둔화는 한 분기 더 확인이 필요해요.</p>
+  <p>지금 주가는 높은 이익이 얼마나 오래 가는지를 보고 있어요.</p>
+  <div class="rows3">
+    <div class="key"><span>좋아지는 조건</span><div>2분기 매출이 전망 상단 <b>$69.5B</b>을 넘고 매출총이익률이 87%를 지키는 경우예요.</div></div>
+    <div><span>나빠지는 조건</span><div>D램 가격 상승 폭이 10% 아래로 더 내려가거나 재고일수가 115일 위로 다시 늘어나는 경우예요.</div></div>
+  </div>
+  <div class="kv3 n3">
+    <div><span>올해 이익 기준</span><b>4.9배</b><em>주가수익비율</em></div>
+    <div><span>목표주가 평균</span><b>$1,395</b><em>현재가 +62.2%</em></div>
+    <div><span>목표주가 범위</span><b>$361~3,000</b><em>최고와 최저 8.3배</em></div>
+  </div>
+  <div class="note3"><b>지난 분기 체크포인트 4개</b> 충족 3 · 부분 충족 1. 매출·마진·재고일수는 맞았고, 장기계약 비중은 이번에도 숫자로 나오지 않았어요.</div>
+  <div class="line3"><span>다음 실적 발표</span><b>2027년 3월 중순 예정</b></div>
+</div><!--/c3-->
+
+<details class="more3"><summary>자세히 보기</summary><div class="in">
+  <div class="h3">회사 전망과 시장 예상 (2분기)</div>
+  <div class="twrap"><table class="htable">
+    <tr><th>항목</th><th>회사 전망</th><th>시장 예상</th><th>차이</th></tr>
+    <tr><td>매출</td><td class="w">$68.0B ±$1.5B</td><td data-h="시장 예상">$67.4~67.6B</td><td data-h="차이">+0.5~0.9%</td></tr>
+    <tr><td>조정 EPS</td><td class="w">$43.50 ±$1.00</td><td data-h="시장 예상">$42.24 (발표 전 집계)</td><td data-h="차이">+3.0%</td></tr>
+    <tr><td>매출총이익률</td><td class="w">약 87%</td><td data-h="시장 예상"></td><td data-h="차이"></td></tr>
+    <tr><td>조정 영업비용</td><td class="w">약 $2.39B</td><td data-h="시장 예상"></td><td data-h="차이"></td></tr>
+    <tr><td>법인세율</td><td class="w">약 15.5%</td><td data-h="시장 예상"></td><td data-h="차이"></td></tr>
+    <tr><td class="w">CapEx</td><td class="w">2분기 순투자는 1분기와 비슷한 수준, FY2027 상반기 약 $24B(직전 계획 약 $25B)</td><td data-h="시장 예상"></td><td data-h="차이"></td></tr>
+    <tr><td>FY2027 연간 매출·EPS</td><td class="w">회사 가이던스 미제시</td><td data-h="시장 예상"></td><td data-h="차이"></td></tr>
+  </table></div>
+  <div class="h3">빈 칸은 시장 컨센서스를 확인하지 못한 항목이에요</div>
+  <div class="h3">포워드 EPS와 밸류에이션 (주가 $859.81 기준)</div>
+  <div class="twrap"><table class="htable">
+    <tr><th>구분</th><th>FY2026</th><th>FY2027(E)</th></tr>
+    <tr><td>조정 EPS</td><td>$75.52</td><td>$175.05</td></tr>
+    <tr><td>EPS 성장률</td><td>+811.0%</td><td>+131.8%</td></tr>
+    <tr><td>매출</td><td>$133.19B</td><td>$275.71B</td></tr>
+    <tr><td>매출 성장률</td><td>+256.3%</td><td>+107.0%</td></tr>
+    <tr><td>Forward P/E</td><td>11.4배</td><td>4.9배</td></tr>
+  </table></div>
+  <div class="h3">FY2027 추정치는 발표 전 집계이고 FY2028 추정치는 확인하지 못했어요</div>
+  <div class="h3">조정 EPS, 시장 예상과 실제</div>
+  <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg"><line x1="50" y1="205" x2="660" y2="205" stroke="#E5E8EB" stroke-width="1"/><rect x="115" y="112.6" width="34" height="92.4" fill="#D1D6DB" rx="4"/><rect x="155" y="91.8" width="34" height="113.2" fill="#3182F6" rx="4"/><text x="132" y="105.6" text-anchor="middle" class="s-lab">20.49</text><text x="172" y="84.8" text-anchor="middle" class="s-val">$25.11</text><text x="152" y="227" text-anchor="middle" class="s-lab">FY26 Q3</text><rect x="318" y="64.5" width="34" height="140.5" fill="#D1D6DB" rx="4"/><rect x="358" y="54.3" width="34" height="150.7" fill="#3182F6" rx="4"/><text x="335" y="57.5" text-anchor="middle" class="s-lab">31.16</text><text x="375" y="47.3" text-anchor="middle" class="s-val">$33.42</text><text x="355" y="227" text-anchor="middle" class="s-lab">FY26 Q4</text><rect x="521" y="31.7" width="34" height="173.3" fill="#D1D6DB" rx="4"/><rect x="561" y="25.0" width="34" height="180.0" fill="#3182F6" rx="4"/><text x="538" y="24.7" text-anchor="middle" class="s-lab">38.44</text><text x="578" y="18.0" text-anchor="middle" class="s-val">$39.93</text><text x="558" y="227" text-anchor="middle" class="s-lab">FY27 Q1</text></svg>
+  <div class="h3">연도별 조정 EPS와 Forward P/E</div>
+  <svg viewBox="0 0 700 290" xmlns="http://www.w3.org/2000/svg"><line x1="60" y1="44.0" x2="640" y2="44.0" stroke="#EDEFF2" stroke-width="1"/><line x1="60" y1="94.5" x2="640" y2="94.5" stroke="#EDEFF2" stroke-width="1"/><line x1="60" y1="145.0" x2="640" y2="145.0" stroke="#EDEFF2" stroke-width="1"/><line x1="60" y1="195.5" x2="640" y2="195.5" stroke="#EDEFF2" stroke-width="1"/><line x1="60" y1="246.0" x2="640" y2="246.0" stroke="#EDEFF2" stroke-width="1"/><rect x="147.0" y="172.1" width="116.0" height="73.9" rx="6" fill="#C9DEFB"/><text x="205.0" y="162.1" text-anchor="middle" class="cv">$75.52</text><text x="205.0" y="274" text-anchor="middle" class="cl">FY2026 (실적)</text><rect x="437.0" y="74.8" width="116.0" height="171.2" rx="6" fill="#3182F6"/><text x="495.0" y="64.8" text-anchor="middle" class="cv">$175.05</text><text x="495.0" y="274" text-anchor="middle" class="cl">FY2027 (E)</text><polyline points="205.0,83.7 495.0,176.0" fill="none" stroke="#FF9500" stroke-width="3" stroke-linejoin="round"/><circle cx="205.0" cy="83.7" r="5" fill="#fff" stroke="#FF9500" stroke-width="3"/><text x="205.0" y="70.7" text-anchor="middle" class="cv" fill="#FF9500">11배</text><circle cx="495.0" cy="176.0" r="5" fill="#fff" stroke="#FF9500" stroke-width="3"/><text x="495.0" y="163.0" text-anchor="middle" class="cv" fill="#FF9500">5배</text><text x="60" y="24" class="cl">막대 = 조정 EPS (좌)</text><text x="640" y="24" text-anchor="end" class="cl" fill="#FF9500">선 = P/E (우)</text></svg>
+  <div class="h3">FY2027 Q1 사업부별 매출</div>
+  <svg viewBox="0 0 700 115" xmlns="http://www.w3.org/2000/svg"><rect x="50" y="25" width="196" height="46" fill="#3182F6" rx="8"/><text x="148" y="54" text-anchor="middle" class="s-val" fill="#fff">클라우드메모리 $20.9B</text><text x="148" y="93" text-anchor="middle" class="s-lab">CMBU 32.9% · YoY +296%</text><rect x="248" y="25" width="196" height="46" fill="#5497F7" rx="8"/><text x="346" y="54" text-anchor="middle" class="s-val" fill="#fff">코어데이터센터 $20.9B</text><text x="346" y="93" text-anchor="middle" class="s-lab">CDBU 32.8% · YoY +778%</text><rect x="446" y="25" width="126" height="46" fill="#A3C9FA" rx="8"/><text x="508" y="54" text-anchor="middle" class="s-val" fill="#fff">모바일·</text><text x="508" y="93" text-anchor="middle" class="s-lab">MCBU 21.2% · YoY +217%</text><rect x="573" y="25" width="77" height="46" fill="#15C47E" rx="8"/><text x="612" y="54" text-anchor="middle" class="s-val" fill="#fff">오토·임</text><text x="612" y="93" text-anchor="middle" class="s-lab">AEBU 13.1% · YoY +384%</text></svg>
+  <div class="h3">FY2027 Q1 마진 프로필</div>
+  <svg viewBox="0 0 700 202" xmlns="http://www.w3.org/2000/svg"><text x="140" y="40" text-anchor="end" class="s-lab">조정 매출총이익률</text><rect x="150" y="25" width="444" height="24" fill="#3182F6" rx="6"/><text x="580" y="41" class="s-val" text-anchor="end" fill="#fff">87%</text><text x="140" y="74" text-anchor="end" class="s-lab">조정 영업마진</text><rect x="150" y="59" width="426" height="24" fill="#5AD3A0" rx="6"/><text x="562" y="75" class="s-val" text-anchor="end" fill="#fff">83.6%</text><text x="140" y="108" text-anchor="end" class="s-lab">GAAP 영업마진</text><rect x="150" y="93" width="423" height="24" fill="#A3C9FA" rx="6"/><text x="559" y="109" class="s-val" text-anchor="end" fill="#fff">82.9%</text><text x="140" y="142" text-anchor="end" class="s-lab">GAAP 순이익률</text><rect x="150" y="127" width="378" height="24" fill="#7BB0F8" rx="6"/><text x="514" y="143" class="s-val" text-anchor="end" fill="#fff">74.2%</text><text x="140" y="176" text-anchor="end" class="s-lab">조정 FCF 마진</text><rect x="150" y="161" width="293" height="24" fill="#15C47E" rx="6"/><text x="429" y="177" class="s-val" text-anchor="end" fill="#fff">57.4%</text></svg>
+  <div class="h3">재무 상태 핵심 지표</div>
+  <div class="twrap"><table class="htable">
+    <tr><th>지표</th><th>FY27 Q1</th><th>FY26 Q4</th></tr>
+    <tr><td>부채비율</td><td>44.0%</td><td>41.6%</td></tr>
+    <tr><td>유동비율</td><td>410.8%</td><td>331.4%</td></tr>
+    <tr><td>순현금(현금·투자 − 총차입금)</td><td>$114.4B</td><td>$68.3B</td></tr>
+    <tr><td>총차입금</td><td>$4.7B</td><td>$5.2B</td></tr>
+    <tr><td>재고</td><td>$11.0B</td><td>$10.4B</td></tr>
+    <tr><td>재고일수</td><td>115일</td><td>129일</td></tr>
+    <tr><td>영업활동현금흐름</td><td>$48.2B</td><td>$44.0B</td></tr>
+  </table></div>
+  <div class="h3">최근 3년 분기: 매출과 순이익률</div>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="30.0" x2="654" y2="30.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="87.0" x2="654" y2="87.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="144.0" x2="654" y2="144.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="201.0" x2="654" y2="201.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="258.0" x2="654" y2="258.0" stroke="#EDEFF2" stroke-width="1"/><rect x="23.8" y="237.1" width="30.0" height="20.9" rx="4" fill="#C9DEFB"/><rect x="77.3" y="233.6" width="30.0" height="24.4" rx="4" fill="#C9DEFB"/><rect x="130.8" y="230.2" width="30.0" height="27.8" rx="4" fill="#C9DEFB"/><rect x="184.3" y="226.8" width="30.0" height="31.2" rx="4" fill="#C9DEFB"/><rect x="237.8" y="229.1" width="30.0" height="28.9" rx="4" fill="#C9DEFB"/><rect x="291.3" y="224.7" width="30.0" height="33.3" rx="4" fill="#C9DEFB"/><rect x="344.8" y="217.4" width="30.0" height="40.6" rx="4" fill="#C9DEFB"/><rect x="398.3" y="209.1" width="30.0" height="48.9" rx="4" fill="#C9DEFB"/><rect x="451.8" y="172.5" width="30.0" height="85.5" rx="4" fill="#C9DEFB"/><rect x="505.3" y="109.4" width="30.0" height="148.6" rx="4" fill="#C9DEFB"/><rect x="558.8" y="63.6" width="30.0" height="194.4" rx="4" fill="#C9DEFB"/><rect x="612.3" y="30.0" width="30.0" height="228.0" rx="4" fill="#3182F6"/><polyline points="38.8,212.3 92.2,234.3 145.8,217.8 199.2,192.5 252.8,197.1 306.2,195.5 359.8,175.3 413.2,149.8 466.8,101.1 520.2,75.0 573.8,71.5 627.2,59.6" fill="none" stroke="#FF9500" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="627.2" cy="59.6" r="4.5" fill="#fff" stroke="#FF9500" stroke-width="3"/><text x="619.2" y="48.6" text-anchor="end" class="cv" fill="#FF9500">74.2%</text><text x="627.2" y="22.0" text-anchor="middle" class="cv">63.61B</text><text x="38.8" y="284" text-anchor="middle" class="cl">FY24 Q2</text><text x="145.8" y="284" text-anchor="middle" class="cl">FY24 Q4</text><text x="252.8" y="284" text-anchor="middle" class="cl">FY25 Q2</text><text x="359.8" y="284" text-anchor="middle" class="cl">FY25 Q4</text><text x="466.8" y="284" text-anchor="middle" class="cl">FY26 Q2</text><text x="573.8" y="284" text-anchor="middle" class="cl">FY26 Q4</text></svg>
+  <div class="h3">최근 3년 분기: 영업이익과 영업이익률</div>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="30.0" x2="654" y2="30.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="87.0" x2="654" y2="87.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="144.0" x2="654" y2="144.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="201.0" x2="654" y2="201.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="258.0" x2="654" y2="258.0" stroke="#EDEFF2" stroke-width="1"/><rect x="23.8" y="257.2" width="30.0" height="1.0" rx="4" fill="#C9DEFB"/><rect x="77.3" y="254.9" width="30.0" height="3.1" rx="4" fill="#C9DEFB"/><rect x="130.8" y="251.4" width="30.0" height="6.6" rx="4" fill="#C9DEFB"/><rect x="184.3" y="248.6" width="30.0" height="9.4" rx="4" fill="#C9DEFB"/><rect x="237.8" y="250.3" width="30.0" height="7.7" rx="4" fill="#C9DEFB"/><rect x="291.3" y="248.6" width="30.0" height="9.4" rx="4" fill="#C9DEFB"/><rect x="344.8" y="242.2" width="30.0" height="15.8" rx="4" fill="#C9DEFB"/><rect x="398.3" y="231.5" width="30.0" height="26.5" rx="4" fill="#C9DEFB"/><rect x="451.8" y="188.3" width="30.0" height="69.7" rx="4" fill="#C9DEFB"/><rect x="505.3" y="114.0" width="30.0" height="144.0" rx="4" fill="#C9DEFB"/><rect x="558.8" y="68.9" width="30.0" height="189.1" rx="4" fill="#C9DEFB"/><rect x="612.3" y="30.0" width="30.0" height="228.0" rx="4" fill="#3182F6"/><polyline points="38.8,239.2 92.2,222.8 145.8,202.3 199.2,190.3 252.8,197.0 306.2,194.0 359.8,173.8 413.2,145.2 466.8,94.2 520.2,65.4 573.8,64.7 627.2,59.6" fill="none" stroke="#FF9500" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="627.2" cy="59.6" r="4.5" fill="#fff" stroke="#FF9500" stroke-width="3"/><text x="619.2" y="48.6" text-anchor="end" class="cv" fill="#FF9500">82.9%</text><text x="627.2" y="22.0" text-anchor="middle" class="cv">52.76B</text><text x="38.8" y="284" text-anchor="middle" class="cl">FY24 Q2</text><text x="145.8" y="284" text-anchor="middle" class="cl">FY24 Q4</text><text x="252.8" y="284" text-anchor="middle" class="cl">FY25 Q2</text><text x="359.8" y="284" text-anchor="middle" class="cl">FY25 Q4</text><text x="466.8" y="284" text-anchor="middle" class="cl">FY26 Q2</text><text x="573.8" y="284" text-anchor="middle" class="cl">FY26 Q4</text></svg>
+  <div class="h3">최근 3년 분기: 자본·부채</div>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="30.0" x2="654" y2="30.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="87.0" x2="654" y2="87.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="144.0" x2="654" y2="144.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="201.0" x2="654" y2="201.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="258.0" x2="654" y2="258.0" stroke="#EDEFF2" stroke-width="1"/><rect x="21.2" y="203.7" width="16.1" height="54.3" rx="3" fill="#C9DEFB"/><rect x="40.2" y="231.0" width="16.1" height="27.0" rx="3" fill="#D8DEE6"/><rect x="74.7" y="203.3" width="16.1" height="54.7" rx="3" fill="#C9DEFB"/><rect x="93.8" y="230.7" width="16.1" height="27.3" rx="3" fill="#D8DEE6"/><rect x="128.2" y="202.1" width="16.1" height="55.9" rx="3" fill="#C9DEFB"/><rect x="147.2" y="227.9" width="16.1" height="30.1" rx="3" fill="#D8DEE6"/><rect x="181.7" y="200.1" width="16.1" height="57.9" rx="3" fill="#C9DEFB"/><rect x="200.8" y="227.5" width="16.1" height="30.5" rx="3" fill="#D8DEE6"/><rect x="235.2" y="197.8" width="16.1" height="60.2" rx="3" fill="#C9DEFB"/><rect x="254.2" y="227.8" width="16.1" height="30.2" rx="3" fill="#D8DEE6"/><rect x="288.7" y="195.2" width="16.1" height="62.8" rx="3" fill="#C9DEFB"/><rect x="307.8" y="223.8" width="16.1" height="34.2" rx="3" fill="#D8DEE6"/><rect x="342.2" y="191.0" width="16.1" height="67.0" rx="3" fill="#C9DEFB"/><rect x="361.2" y="222.6" width="16.1" height="35.4" rx="3" fill="#D8DEE6"/><rect x="395.7" y="185.2" width="16.1" height="72.8" rx="3" fill="#C9DEFB"/><rect x="414.8" y="224.4" width="16.1" height="33.6" rx="3" fill="#D8DEE6"/><rect x="449.2" y="168.3" width="16.1" height="89.7" rx="3" fill="#C9DEFB"/><rect x="468.2" y="222.0" width="16.1" height="36.0" rx="3" fill="#D8DEE6"/><rect x="502.7" y="133.3" width="16.1" height="124.7" rx="3" fill="#C9DEFB"/><rect x="521.8" y="216.7" width="16.1" height="41.3" rx="3" fill="#D8DEE6"/><rect x="556.2" y="86.7" width="16.1" height="171.3" rx="3" fill="#C9DEFB"/><rect x="575.2" y="186.8" width="16.1" height="71.2" rx="3" fill="#D8DEE6"/><rect x="609.7" y="30.0" width="16.1" height="228.0" rx="3" fill="#3182F6"/><rect x="628.8" y="157.6" width="16.1" height="100.4" rx="3" fill="#D8DEE6"/><polyline points="38.8,55.7 92.2,55.7 145.8,45.4 199.2,48.2 252.8,54.6 306.2,43.7 359.8,47.8 413.2,64.9 466.8,80.6 520.2,98.4 573.8,76.8 627.2,70.5" fill="none" stroke="#FF9500" stroke-width="2.5" stroke-linejoin="round"/><circle cx="627.2" cy="70.5" r="4.5" fill="#fff" stroke="#FF9500" stroke-width="3"/><text x="619.2" y="59.5" text-anchor="end" class="cv" fill="#FF9500">44.0%</text><text x="627.2" y="22.0" text-anchor="middle" class="cv">184.20B</text><text x="38.8" y="284" text-anchor="middle" class="cl">FY24 Q2</text><text x="145.8" y="284" text-anchor="middle" class="cl">FY24 Q4</text><text x="252.8" y="284" text-anchor="middle" class="cl">FY25 Q2</text><text x="359.8" y="284" text-anchor="middle" class="cl">FY25 Q4</text><text x="466.8" y="284" text-anchor="middle" class="cl">FY26 Q2</text><text x="573.8" y="284" text-anchor="middle" class="cl">FY26 Q4</text></svg>
+  <div class="h3">최근 3년 분기: 현금흐름</div>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><line x1="12" y1="30.0" x2="654" y2="30.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="87.0" x2="654" y2="87.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="144.0" x2="654" y2="144.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="201.0" x2="654" y2="201.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="258.0" x2="654" y2="258.0" stroke="#EDEFF2" stroke-width="1"/><line x1="12" y1="258.0" x2="654" y2="258.0" stroke="#D1D6DB" stroke-width="1.5"/><rect x="23.8" y="252.2" width="30.0" height="5.8" rx="4" fill="#C9DEFB"/><rect x="77.3" y="246.3" width="30.0" height="11.7" rx="4" fill="#C9DEFB"/><rect x="130.8" y="241.9" width="30.0" height="16.1" rx="4" fill="#C9DEFB"/><rect x="184.3" y="242.7" width="30.0" height="15.3" rx="4" fill="#C9DEFB"/><rect x="237.8" y="239.4" width="30.0" height="18.6" rx="4" fill="#C9DEFB"/><rect x="291.3" y="236.2" width="30.0" height="21.8" rx="4" fill="#C9DEFB"/><rect x="344.8" y="230.9" width="30.0" height="27.1" rx="4" fill="#C9DEFB"/><rect x="398.3" y="218.3" width="30.0" height="39.7" rx="4" fill="#C9DEFB"/><rect x="451.8" y="201.8" width="30.0" height="56.2" rx="4" fill="#C9DEFB"/><rect x="505.3" y="138.0" width="30.0" height="120.0" rx="4" fill="#C9DEFB"/><rect x="558.8" y="50.2" width="30.0" height="207.8" rx="4" fill="#C9DEFB"/><rect x="612.3" y="30.0" width="30.0" height="228.0" rx="4" fill="#3182F6"/><polyline points="38.8,242.9 92.2,245.6 145.8,246.6 199.2,245.0 252.8,235.9 306.2,222.6 359.8,246.4 413.2,241.7 466.8,210.8 520.2,158.4 573.8,141.1 627.2,59.6" fill="none" stroke="#9B7BF4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="627.2" cy="59.6" r="4.5" fill="#fff" stroke="#9B7BF4" stroke-width="3"/><text x="619.2" y="48.6" text-anchor="end" class="cv" fill="#9B7BF4">24129.0M</text><text x="627.2" y="22.0" text-anchor="middle" class="cv">48.25B</text><text x="38.8" y="284" text-anchor="middle" class="cl">FY24 Q2</text><text x="145.8" y="284" text-anchor="middle" class="cl">FY24 Q4</text><text x="252.8" y="284" text-anchor="middle" class="cl">FY25 Q2</text><text x="359.8" y="284" text-anchor="middle" class="cl">FY25 Q4</text><text x="466.8" y="284" text-anchor="middle" class="cl">FY26 Q2</text><text x="573.8" y="284" text-anchor="middle" class="cl">FY26 Q4</text></svg>
+  <div class="h3">애널리스트 의견과 목표주가</div>
+  <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg"><rect x="74.7" y="134.0" width="54.6" height="6.0" rx="6" fill="#D8DEE6"/><text x="102.0" y="124.0" text-anchor="middle" class="cv">0명</text><text x="102.0" y="162.0" text-anchor="middle" class="cl">적극 매도</text><rect x="198.7" y="134.0" width="54.6" height="6.0" rx="6" fill="#D8DEE6"/><text x="226.0" y="124.0" text-anchor="middle" class="cv">0명</text><text x="226.0" y="162.0" text-anchor="middle" class="cl">매도</text><rect x="322.7" y="125.7" width="54.6" height="14.3" rx="6" fill="#D8DEE6"/><text x="350.0" y="115.7" text-anchor="middle" class="cv">5명</text><text x="350.0" y="162.0" text-anchor="middle" class="cl">중립</text><rect x="446.7" y="117.1" width="54.6" height="22.9" rx="6" fill="#C9DEFB"/><text x="474.0" y="107.1" text-anchor="middle" class="cv">8명</text><text x="474.0" y="162.0" text-anchor="middle" class="cl">매수</text><rect x="570.7" y="40.0" width="54.6" height="100.0" rx="6" fill="#3182F6"/><text x="598.0" y="30.0" text-anchor="middle" class="cv">35명</text><text x="598.0" y="162.0" text-anchor="middle" class="cl">적극 매수</text></svg>
+  <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg"><line x1="16" y1="26.0" x2="692" y2="26.0" stroke="#EDEFF2" stroke-width="1"/><line x1="16" y1="106.0" x2="692" y2="106.0" stroke="#EDEFF2" stroke-width="1"/><line x1="16" y1="186.0" x2="692" y2="186.0" stroke="#EDEFF2" stroke-width="1"/><line x1="16" y1="266.0" x2="692" y2="266.0" stroke="#EDEFF2" stroke-width="1"/><polyline points="16.0,205.1 22.1,205.7 28.2,209.0 34.3,211.9 40.4,215.2 46.5,213.8 52.6,218.1 58.7,215.9 64.8,216.7 70.9,215.2 77.0,219.9 83.1,218.2 89.2,216.0 95.3,214.0 101.4,209.5 107.5,213.5 113.6,217.6 119.7,221.8 125.9,220.1 132.0,225.0 138.1,236.5 144.2,233.7 150.3,230.2 156.4,230.8 162.5,223.7 168.6,224.7 174.7,226.4 180.8,231.3 186.9,231.9 193.0,232.5 199.1,233.7 205.2,241.6 211.3,232.3 217.4,238.7 223.5,241.1 229.6,237.3 235.7,233.7 241.8,230.3 247.9,231.3 254.0,227.8 260.1,230.7 266.2,234.7 272.3,235.8 278.4,229.7 284.5,232.1 290.6,228.2 296.7,229.6 302.8,229.3 308.9,224.5 315.0,219.7" fill="none" stroke="#B0B8C1" stroke-width="2.5" stroke-linejoin="round"/><circle cx="315.0" cy="219.7" r="6" fill="#fff" stroke="#4E5968" stroke-width="3"/><text x="305.0" y="241.7" text-anchor="end" class="cv">현재 $859.81</text><line x1="315.0" y1="219.7" x2="550.0" y2="42.6" stroke="#F04452" stroke-width="2" stroke-dasharray="4 5" opacity="0.85"/><circle cx="550.0" cy="42.6" r="4.5" fill="#fff" stroke="#F04452" stroke-width="3"/><rect x="561.0" y="31.6" width="134" height="22" rx="11" fill="#F04452" opacity="0.12"/><text x="569.0" y="47.1" class="cv" fill="#F04452">최고 $3000 (+248.9%)</text><line x1="315.0" y1="219.7" x2="550.0" y2="166.7" stroke="#9B7BF4" stroke-width="2" stroke-dasharray="4 5" opacity="0.85"/><circle cx="550.0" cy="166.7" r="4.5" fill="#fff" stroke="#9B7BF4" stroke-width="3"/><line x1="555.0" y1="166.7" x2="561.0" y2="155.7" stroke="#9B7BF4" stroke-width="1.5" opacity="0.5"/><rect x="561.0" y="144.7" width="134" height="22" rx="11" fill="#9B7BF4" opacity="0.12"/><text x="569.0" y="160.2" class="cv" fill="#9B7BF4">중간 $1500 (+74.5%)</text><line x1="315.0" y1="219.7" x2="550.0" y2="175.4" stroke="#15C47E" stroke-width="2" stroke-dasharray="4 5" opacity="0.85"/><circle cx="550.0" cy="175.4" r="4.5" fill="#fff" stroke="#15C47E" stroke-width="3"/><line x1="555.0" y1="175.4" x2="561.0" y2="186.4" stroke="#15C47E" stroke-width="1.5" opacity="0.5"/><rect x="561.0" y="175.4" width="134" height="22" rx="11" fill="#15C47E" opacity="0.12"/><text x="569.0" y="190.9" class="cv" fill="#15C47E">평균 $1395 (+62.2%)</text><line x1="315.0" y1="219.7" x2="550.0" y2="261.0" stroke="#3182F6" stroke-width="2" stroke-dasharray="4 5" opacity="0.85"/><circle cx="550.0" cy="261.0" r="4.5" fill="#fff" stroke="#3182F6" stroke-width="3"/><rect x="561.0" y="250.0" width="134" height="22" rx="11" fill="#3182F6" opacity="0.12"/><text x="569.0" y="265.5" class="cv" fill="#3182F6">최저 $361 (-58.0%)</text><text x="16" y="288" class="cl">최근 3개월 주가 흐름</text><text x="321.0" y="288" class="cl">← 오늘 · 1년 후 전망 →</text></svg>
+  <div class="h3">지난 분기 체크포인트 점검</div>
+  <div class="twrap"><table class="htable">
+    <tr><th>항목</th><th>판정</th><th>결과</th></tr>
+    <tr><td class="w">1분기 매출이 가이던스 $61.5B을 달성하는지</td><td data-h="판정">충족</td><td class="w">$63.61B, 상단 $63.0B과 시장 예상 $62.16B 모두 상회</td></tr>
+    <tr><td class="w">매출총이익률 86.25%를 지키고 2분기 전망이 그 위인지</td><td data-h="판정">충족</td><td class="w">조정 87.0% · 2분기 전망 약 87%</td></tr>
+    <tr><td class="w">재고일수 129일이 줄어드는지</td><td data-h="판정">충족</td><td class="w">115일로 14일 감소 · 기말 재고는 $10.4B에서 $11.0B</td></tr>
+    <tr><td class="w">CapEx 상반기 $25B 집행과 장기계약 비중 35% 이상</td><td data-h="판정">부분 충족</td><td class="w">1분기 순투자 $11.7B, 상반기 약 $24B로 계획 하회 · 계약 비중은 미공개(전략 고객 계약 29건)</td></tr>
+  </table></div>
+</div></details>
+
+<!--rnav-->
+<div class="rnav"><a class="prev off"><span class="av"></span><div class="mid"><div class="rl">← 더 최근</div><div class="rt">가장 최근 보고서예요</div></div></a><a class="next" href="../급등락/급등락_MARKET_2026.12.18.html"><span class="av mono">MA</span><div class="mid"><div class="rl">더 이전 →</div><div class="rt">MARKET</div><div class="rs"><span class="tx UPM">7종목 +4.0 ~ +11.8%</span> · 보유 7종목 · AI·반도체 반등</div></div></a></div>
+<!--/rnav-->
+<div class="disclaimer">
+본 보고서는 정보 제공 목적으로 작성되었으며 투자 권유가 아닙니다. 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있습니다.<br>
+출처: Micron IR 보도자료(2026-12-17)·준비된 발언, Investing.com, Yahoo Finance, stockanalysis.com(S&amp;P Global, 12/18 조회) · earnings-briefing 스킬이 자동 생성했습니다.
+</div>
+</div>
+</div>
+<!--readmark-->
+<script>
+/* 보고서를 직접(푸시·링크로) 열어도 대시보드의 읽음 상태에 반영 */
+try{const k="실적브리핑/실적브리핑_MU_FY2027Q1_2026.12.18.html";
+const r=new Set(JSON.parse(localStorage.getItem('mb_read')||'[]'));if(!r.has(k)){r.add(k);localStorage.setItem('mb_read',JSON.stringify([...r]));}}catch(e){}
+</script>
+<!--/readmark-->
+<!--rd-js-->
+<script>
+/* 가독성 레이어 v2.18 — 긴 문단 분리 + 나열형 블록 가로 스크롤 카드 */
+(function(){
+if(window.__rd)return;window.__rd=1;
+var Q=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+var kids=function(el){return Array.prototype.slice.call(el.children);};
+/* ① 긴 문단 분리 — 최상위 텍스트 노드의 문장 경계에서만 자른다(굵게·형광펜 안은 건드리지 않음) */
+function splitP(p){
+  if(p.closest('.hs,.cause,.hcard,.callout,.explain,.disclaimer,.kpi,.memo,.chart'))return;
+  if(p.textContent.length<200)return;
+  var groups=[[]],acc=0;
+  Array.prototype.slice.call(p.childNodes).forEach(function(n){
+    if(n.nodeType!==3){groups[groups.length-1].push(n);acc+=(n.textContent||'').length;return;}
+    var parts=n.textContent.replace(/([요다]\.)\s+(?=\S)/g,'$1\u0000').split('\u0000');
+    parts.forEach(function(t,i){
+      if(i>0&&acc>=120){groups.push([]);acc=0;}
+      else if(i>0){groups[groups.length-1].push(document.createTextNode(' '));}
+      groups[groups.length-1].push(document.createTextNode(t));acc+=t.length;
+    });
+  });
+  if(groups.length<2)return;
+  var last=groups[groups.length-1],len=last.reduce(function(a,n){return a+(n.textContent||'').length;},0);
+  if(len<40){groups.pop();var prev=groups[groups.length-1];prev.push(document.createTextNode(' '));last.forEach(function(n){prev.push(n);});}
+  if(groups.length<2)return;
+  groups.forEach(function(g,i){
+    var q=i===0?p:p.cloneNode(false);
+    if(i===0){while(p.firstChild)p.removeChild(p.firstChild);}else{q.classList.add('rd-s');}
+    g.forEach(function(n){q.appendChild(n);});
+    if(i>0){var ref=groups.__last||p;ref.parentNode.insertBefore(q,ref.nextSibling);groups.__last=q;}
+  });
+}
+Q('.body p, p.body-p').forEach(splitP);
+/* li "굵은 제목 — 설명" → 카드 제목/본문 */
+function liCard(li){
+  var f=li.firstChild;while(f&&f.nodeType===3&&!f.textContent.trim())f=f.nextSibling;
+  if(!f||f.nodeType!==1||f.tagName!=='B')return;
+  var nx=f.nextSibling;if(!nx||nx.nodeType!==3||!/^\s*[—–-]\s*/.test(nx.textContent))return;
+  nx.textContent=nx.textContent.replace(/^\s*[—–-]\s*/,'');
+  var h=document.createElement('span');h.className='rd-h';li.insertBefore(h,f);h.appendChild(f);
+  var x=document.createElement('span');x.className='rd-x';
+  while(h.nextSibling)x.appendChild(h.nextSibling);li.appendChild(x);
+}
+/* ③ 가로 스크롤 카드 */
+var all=[];
+function mk(box,items,wide){
+  if(items.length<2)return;
+  box.classList.add('hs');if(wide)box.classList.add('wide');
+  items.forEach(function(it){it.classList.add('hs-i');});
+  var nav=document.createElement('div');nav.className='hs-nav';
+  nav.innerHTML='<span class="cnt"><b>1</b> / '+items.length+'</span><span class="bar"><i></i></span><span class="hint">옆으로 넘겨보세요</span><button type="button" aria-label="이전">‹</button><button type="button" aria-label="다음">›</button>';
+  box.parentNode.insertBefore(nav,box.nextSibling);
+  var b=nav.querySelectorAll('button'),cnt=nav.querySelector('.cnt b'),bar=nav.querySelector('.bar i'),hint=nav.querySelector('.hint');
+  var step=function(){return items[0].getBoundingClientRect().width+10;};
+  function upd(){
+    var max=box.scrollWidth-box.clientWidth,i=Math.round(box.scrollLeft/step());
+    if(box.scrollLeft>=max-4)i=items.length-1;
+    var vis=Math.max(1,Math.floor((box.clientWidth+10)/step()));
+    cnt.textContent=Math.min(items.length,i+1);
+    bar.style.width=(max>0?Math.min(100,(box.scrollLeft+box.clientWidth)/box.scrollWidth*100):100)+'%';
+    b[0].disabled=box.scrollLeft<=4;b[1].disabled=box.scrollLeft>=max-4;
+    if(box.scrollLeft>8)hint.style.display='none';
+    nav.style.display=max>4?'':'none';
+  }
+  b[0].onclick=function(){box.scrollBy({left:-step(),behavior:'smooth'});};
+  b[1].onclick=function(){box.scrollBy({left:step(),behavior:'smooth'});};
+  box.addEventListener('scroll',upd,{passive:true});
+  all.push({box:box,upd:upd});
+}
+function wrapRun(run){ /* 연속 형제들을 div.hs로 묶는다 */
+  var w=document.createElement('div');run[0].parentNode.insertBefore(w,run[0]);
+  run.forEach(function(e){w.appendChild(e);});return w;
+}
+function runs(sel){ /* 같은 부모 아래 연속된 sel 형제 묶음 */
+  var out=[],seen=new Set();
+  Q(sel).forEach(function(e){
+    if(seen.has(e)||e.closest('.hs'))return;var r=[e];seen.add(e);var n=e.nextElementSibling;
+    while(n&&n.matches(sel)){r.push(n);seen.add(n);n=n.nextElementSibling;}
+    out.push(r);
+  });return out;
+}
+runs('.wgrp').forEach(function(r){
+  if(r.length>=2){mk(wrapRun(r),r,true);return;}
+  var g=r[0],ul=g.querySelector(':scope>ul');if(!ul)return;var li=kids(ul).filter(function(e){return e.tagName==='LI';});
+  if(li.length<5)return;g.classList.add('rd-flat');li.forEach(liCard);mk(ul,li);
+});
+Q('.tl').forEach(function(b){var k=kids(b).filter(function(e){return e.classList.contains('tli');});if(k.length>=3)mk(b,k,true);});
+Q('.cause-grid').forEach(function(b){var k=kids(b);if(k.length>=3)mk(b,k,true);});
+Q('.wp-list').forEach(function(b){var k=kids(b).filter(function(e){return e.classList.contains('wp');});if(k.length>=3)mk(b,k);});
+Q('.wlist').forEach(function(b){var k=kids(b).filter(function(e){return e.classList.contains('witem');});if(k.length>=3)mk(b,k);});
+runs('.stock-g').forEach(function(r){if(r.length>=2)mk(wrapRun(r),r,true);});
+Q('ul.dots').forEach(function(ul){
+  if(ul.closest('.hs'))return;var li=kids(ul);if(li.length<4)return;
+  var avg=li.reduce(function(a,e){return a+e.textContent.length;},0)/li.length;if(avg<50)return;
+  li.forEach(liCard);mk(ul,li);
+});
+/* 카드 줄을 화면 가장자리까지 넓힌다(본문 여백만큼 bleed) */
+function bleed(){
+  var pg=document.querySelector('.page')||document.body,pr=pg.getBoundingClientRect();
+  all.forEach(function(o){
+    var s=o.box.style;s.marginLeft=s.marginRight=s.paddingLeft=s.paddingRight='';
+    var r=o.box.getBoundingClientRect(),l=Math.max(0,Math.round(r.left-pr.left)),rr=Math.max(0,Math.round(pr.right-r.right));
+    s.setProperty('margin-left',-l+'px','important');s.setProperty('margin-right',-rr+'px','important');
+    s.setProperty('padding-left',l+'px','important');s.setProperty('padding-right',rr+'px','important');s.scrollPaddingLeft=l+'px';
+    o.upd();
+  });
+}
+/* ④ 긴 카드 접기 — 카드가 340px을 넘으면 300px까지만 보여주고 「더보기」 */
+function clamp(){
+  all.forEach(function(o){
+    o.box.style.alignItems='flex-start';  /* 늘어난 높이가 아니라 원래 높이로 판단 */
+    var cs=kids(o.box);var hs=cs.map(function(c){return c.scrollHeight;});
+    o.box.style.alignItems='';
+    cs.forEach(function(c,ix){
+      if(!c.classList.contains('hs-i')||c.querySelector(':scope>.rd-more'))return;
+      if(hs[ix]<=340)return;
+      c.classList.add('rd-clamp');
+      var b=document.createElement('button');b.type='button';b.className='rd-more';b.textContent='더보기 ⌄';
+      b.onclick=function(e){e.preventDefault();var op=c.classList.toggle('rd-open');b.textContent=op?'접기 ⌃':'더보기 ⌄';
+        o.box.classList.toggle('rd-has-open',!!o.box.querySelector('.rd-open'));o.upd();};
+      c.appendChild(b);
+    });
+  });
+}
+/* ⑥ 출처 접기 */
+Q('.source-note').forEach(function(s){
+  if(s.classList.contains('rd-src'))return;
+  var body=document.createElement('div');body.className='rd-src-body';
+  while(s.firstChild)body.appendChild(s.firstChild);
+  var b=document.createElement('button');b.type='button';b.className='rd-src-btn';b.textContent='출처 보기 ›';
+  b.onclick=function(){var op=s.classList.toggle('rd-open');b.textContent=op?'출처 접기 ‹':'출처 보기 ›';};
+  s.classList.add('rd-src');s.appendChild(b);s.appendChild(body);
+});
+/* ⑤ 목차 칩 + 읽기 진행 바 — .sec-head가 3개 이상이면 그것, 아니면 .sub-head(3~12개) */
+(function(){
+  var gnb=document.querySelector('.gnb');if(!gnb)return;
+  var hs=Q('.sec-head');var label=function(h){var l=h.querySelector('.l1');return (l||h).textContent;};
+  if(hs.length<3){hs=Q('.body .sub-head').filter(function(h){return !h.closest('.hs');});if(hs.length<3||hs.length>12)return;}
+  var toc=document.createElement('nav');toc.className='rd-toc';toc.setAttribute('aria-label','목차');
+  toc.innerHTML='<div class="rd-prog"></div><div class="rd-chips"></div>';
+  var chips=toc.querySelector('.rd-chips'),prog=toc.querySelector('.rd-prog'),links=[];
+  hs.forEach(function(h,i){
+    var t=label(h).replace(/^[^\p{L}\p{N}①-⑳]+/u,'').replace(/[,，\s]+$/,'').trim();
+    var tgt=h.closest('section')||h;if(!tgt.id)tgt.id='rd-s'+i;tgt.classList.add('rd-anchor');
+    var a=document.createElement('a');a.href='#'+tgt.id;a.textContent=t;chips.appendChild(a);links.push([a,tgt]);
+  });
+  gnb.parentNode.insertBefore(toc,gnb.nextSibling);
+  var setH=function(){document.documentElement.style.setProperty('--rd-gnb',gnb.offsetHeight+'px');};setH();addEventListener('resize',setH);
+  var cur=-1;
+  function onScroll(){
+    var de=document.documentElement,max=de.scrollHeight-innerHeight;
+    prog.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';
+    var line=gnb.offsetHeight+toc.offsetHeight+24,k=-1;
+    links.forEach(function(p,i){if(p[1].getBoundingClientRect().top<=line)k=i;});
+    if(k!==cur){cur=k;links.forEach(function(p,i){p[0].classList.toggle('on',i===k);});
+      if(k>=0){var a=links[k][0];chips.scrollTo({left:a.offsetLeft-chips.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+function layout(){bleed();clamp();}
+layout();addEventListener('resize',bleed);addEventListener('load',layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+})();
+</script>
+<!--/rd-js-->
+<!--ask-->
+<script src="../ask.js" defer></script>
+<!--/ask-->
+</body>
+</html>
