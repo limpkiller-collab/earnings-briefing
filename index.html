@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.18";   // 마이크론 FY27 Q1 실적·보유 7종목 급등
+const LAST_UPDATED = "2026.12.19";   // 급등락 4건(SMR·IONQ·CRWV·PLTR) · 미시간대 확정치
 
 const REPORTS_DB = [
   {
@@ -1290,7 +1290,7 @@ const MACRO_UPCOMING_DB = [
   { id: "ADP", name: "ADP 민간고용", short: "ADP", period: "12월", date: "2027-01-06", estimated: true, utc: null, tier: 1, last_release: "2026-12-02" },
   { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2026-12-24", estimated: true, utc: "20261224T133000Z", tier: 1, last_release: "2026-12-17" },
   { id: "NFP", name: "고용보고서(NFP)", short: "고용보고서", period: "12월", date: "2027-01-08", estimated: false, utc: "20270108T133000Z", tier: 3, last_release: "2026-12-04" },
-  { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "12월 확정", date: "2026-12-19", estimated: false, utc: null, tier: 1, last_release: "2026-12-05" },
+  { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "1월 예비", date: "2027-01-09", estimated: true, utc: null, tier: 1, last_release: "2026-12-19" },
   { id: "CPI", name: "소비자물가지수(CPI)", short: "CPI", period: "12월", date: "2027-01-13", estimated: false, utc: "20270113T133000Z", tier: 3, last_release: "2026-12-10" },
   { id: "HOMESALES", name: "신규주택 판매", short: "주택판매", period: "11월", date: "2026-12-24", estimated: false, utc: "20261223T150000Z", tier: 1, last_release: "2026-12-10" },
   { id: "PPI", name: "생산자물가지수(PPI)", short: "PPI", period: "12월", date: "2027-01-14", estimated: false, utc: "20270114T133000Z", tier: 2, last_release: "2026-12-15" },
@@ -1449,13 +1449,13 @@ const VAL_DB = [
   { ticker: "MSFT", price: 439.20, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
   { ticker: "GOOGL", price: 279.92, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
   { ticker: "AAPL", price: 328.73, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
-  { ticker: "PLTR", price: 194.80, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
+  { ticker: "PLTR", price: 204.26, tgt: 212.50, eps_cur: 1.61, eps_next: 2.35, note: "⚠ 컨센 10.30 집계" },
   { ticker: "KO", price: 92.79, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
   { ticker: "ABBV", price: 284.88, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
   { ticker: "O", price: 58.62, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
-  { ticker: "CRWV", price: 51.61, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 33.05, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
-  { ticker: "SMR", price: 2.68, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
+  { ticker: "CRWV", price: 55.51, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
+  { ticker: "IONQ", price: 36.72, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "SMR", price: 3.10, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
   { ticker: "000660", price: 1224000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
@@ -1606,6 +1606,34 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "SMR", name: "NuScale Power", kind: "stock", date: "2026-12-19",
+    chg: 15.67, chg_label: "+15.67%", price_label: "$3.10", cause: "변동성",
+    oneliner: "회사 뉴스 없이 15.67% 올랐어요. 거래량이 20일 평균의 2.06배로 늘었어요.",
+    spark: [3.36, 3.53, 3.3, 3.25, 3.48, 3.72, 3.85, 3.84, 3.91, 3.56, 3.24, 3.22, 3.07, 2.78, 2.74, 2.78, 2.72, 2.65, 2.68, 3.1],
+    created: "2026.12.19", file: "급등락/급등락_SMR_2026.12.19.html"
+  },
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-19",
+    chg: 11.1, chg_label: "+11.10%", price_label: "$36.72", cause: "업종 반등 (📎 후속)",
+    oneliner: "양자주와 함께 이틀 연속 10% 넘게 올랐고 회사 단독 뉴스는 없어요.",
+    spark: [20.72, 23.34, 22.4, 23.54, 24.97, 26.26, 27.89, 28.79, 34.64, 30.99, 31.21, 31.05, 32.17, 30.02, 29.0, 28.4, 29.76, 29.97, 33.05, 36.72],
+    created: "2026.12.19", file: "급등락/급등락_MARKET_2026.12.18.html"
+  },
+  {
+    asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2026-12-19",
+    chg: 7.56, chg_label: "+7.56%", price_label: "$55.51", cause: "업종 반등 (📎 후속)",
+    oneliner: "사흘 연속 올라 12월 3일 종가 $54.62를 넘었어요. 새 재료는 찾지 못했어요.",
+    spark: [39.51, 48.33, 42.61, 42.57, 44.15, 47.96, 51.03, 52.11, 54.62, 47.94, 45.23, 44.87, 46.94, 43.93, 40.75, 39.55, 41.24, 47.16, 51.61, 55.51],
+    created: "2026.12.19", file: "급등락/급등락_CRWV_2026.12.17.html"
+  },
+  {
+    asset: "PLTR", name: "Palantir", kind: "stock", date: "2026-12-19",
+    chg: 4.86, chg_label: "+4.86%", price_label: "$204.26", cause: "업종 반등 (📎 후속)",
+    oneliner: "단독 뉴스 없이 올라 20거래일 최고 종가를 썼어요. 12월 7일 종가 $177.56은 지켰어요.",
+    spark: [143.49, 159.36, 161.18, 163.59, 172.17, 168.39, 180.55, 183.84, 181.77, 177.92, 177.56, 184.42, 188.41, 180.87, 179.83, 175.89, 177.96, 182.96, 194.8, 204.26],
+    created: "2026.12.19", file: "급등락/급등락_MARKET_2026.12.18.html"
+  },
   {
     asset: "MARKET", name: "보유 7종목", kind: "market", date: "2026-12-18",
     chg: 11.75, chg_label: "7종목 +4.0 ~ +11.8%", price_label: "나스닥 +4.14% · S&P500 +3.19%", cause: "AI·반도체 반등",
