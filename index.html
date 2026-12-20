@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.20";   // MU 어닝콜 보완
+const LAST_UPDATED = "2026.12.20";   // 위클리 리뷰 51주차
 
 const REPORTS_DB = [
   {
@@ -1469,6 +1469,13 @@ const EVENTS_DB = [
 // verdict: UP(상승)/DOWN(하락)/MIX(혼조) · month: 필터용 "YYYY년 M월" · issues: 이슈 수 · next_count: 다음 주 주요 일정 수
 // title: 보고서 제목(줄바꿈 없이 한 줄) — 카드 본문에 표시. 카드 상단은 주차+판정 배지만 노출
 const WEEKLY_REPORTS_DB = [
+  {
+    week: "2026년 51주차", range: "12.14 ~ 12.18", month: "2026년 12월",
+    issues: 3, next_count: 3, verdict: "UP", vlabel: "상승",
+    title: "AI 반도체 반등에 지수가 낙폭을 되찾았어요.",
+    oneliner: "S&P 500이 +3.33%, 나스닥이 +5.51% 올랐어요. 월·화 물가 걱정에 밀렸다가 엔비디아가 이끈 반도체 반등으로 목요일 하루에만 +3.19% 올랐어요.",
+    created: "2026.12.20", file: "위클리리뷰/위클리리뷰_2026_51주차_2026.12.20.html"
+  },
   {
     week: "2026년 50주차", range: "12.07 ~ 12.12", month: "2026년 12월",
     issues: 3, next_count: 3, verdict: "DOWN", vlabel: "하락",
