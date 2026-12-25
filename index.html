@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.24";   // 경제지표 2건(PCE 11월·GDP 3분기 확정치)·급등락 후속 4건(CRWV·SMR·IONQ·NVDA)
+const LAST_UPDATED = "2026.12.25";   // 급등락 후속 1건(SMR) · 실적·경제지표 해당 없음
 
 const REPORTS_DB = [
   {
@@ -1468,7 +1468,7 @@ const VAL_DB = [
   { ticker: "O", price: 58.62, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
   { ticker: "CRWV", price: 55.74, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
   { ticker: "IONQ", price: 31.21, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
-  { ticker: "SMR", price: 2.86, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
+  { ticker: "SMR", price: 3.03, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
   { ticker: "000660", price: 1182000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
@@ -1626,6 +1626,13 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "SMR", name: "NuScale Power", kind: "stock", date: "2026-12-25",
+    chg: 5.94, chg_label: "+5.94%", price_label: "$3.03", cause: "변동성 (📎 후속)",
+    oneliner: "이틀 연속 올라 12월 18일 종가 $3.10 바로 아래예요. 회사 뉴스는 찾지 못했어요.",
+    spark: [3.48, 3.72, 3.85, 3.84, 3.91, 3.56, 3.24, 3.22, 3.07, 2.78, 2.74, 2.78, 2.72, 2.65, 2.68, 3.1, 3.01, 2.73, 2.86, 3.03],
+    created: "2026.12.25", file: "급등락/급등락_SMR_2026.12.19.html"
+  },
   {
     asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2026-12-24",
     chg: 6.64, chg_label: "+6.64%", price_label: "$55.74", cause: "업종 반등 (📎 후속)",
