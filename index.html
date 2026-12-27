@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.25";   // 급등락 후속 1건(SMR) · 실적·경제지표 해당 없음
+const LAST_UPDATED = "2026.12.27";   // 위클리 리뷰 52주차
 
 const REPORTS_DB = [
   {
@@ -1482,6 +1482,13 @@ const EVENTS_DB = [
 // verdict: UP(상승)/DOWN(하락)/MIX(혼조) · month: 필터용 "YYYY년 M월" · issues: 이슈 수 · next_count: 다음 주 주요 일정 수
 // title: 보고서 제목(줄바꿈 없이 한 줄) — 카드 본문에 표시. 카드 상단은 주차+판정 배지만 노출
 const WEEKLY_REPORTS_DB = [
+  {
+    week: "2026년 52주차", range: "12.21 ~ 12.25", month: "2026년 12월",
+    issues: 3, next_count: 3, verdict: "UP", vlabel: "상승",
+    title: "AI 반도체가 흔들려도 지수는 두 주째 올랐어요.",
+    oneliner: "S&P 500이 +1.78%, 나스닥이 +1.20% 올랐어요. 화요일 반도체 수출통제 법안에 밀렸다가 미중 관세 휴전 연장으로 되찾았고 10년물은 5.04%에 마쳤어요. 25일은 휴장이었어요.",
+    created: "2026.12.27", file: "위클리리뷰/위클리리뷰_2026_52주차_2026.12.27.html"
+  },
   {
     week: "2026년 51주차", range: "12.14 ~ 12.18", month: "2026년 12월",
     issues: 3, next_count: 3, verdict: "UP", vlabel: "상승",
