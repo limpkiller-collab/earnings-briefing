@@ -1,0 +1,61 @@
+{
+ "checked": "2026-12-28",
+ "events": [
+  {
+   "ticker": "IONQ",
+   "company": "IonQ",
+   "name": "로젠블랫 양자컴퓨팅 시리즈",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "place": "",
+   "time_kst": "1월 6일 01:15",
+   "sure": true,
+   "note": "로젠블랫의 제2회 양자컴퓨팅 시리즈에 나가요. 웹캐스트가 제공돼요.",
+   "source": "IonQ IR 행사 페이지",
+   "url": "https://investors.ionq.com/events-and-presentations/events/event-details/2027/Rosenblatt-2nd-Annual-Quantum-Computing-Series-2027-R1I9bUtxps/default.aspx",
+   "found": "2026-12-28"
+  },
+  {
+   "ticker": "NVDA",
+   "company": "NVIDIA",
+   "name": "CES 2027",
+   "start": "2027-01-05",
+   "end": "2027-01-09",
+   "place": "라스베이거스",
+   "time_kst": "",
+   "sure": true,
+   "note": "퐁텐블로 호텔에서 쇼케이스를 열고 피지컬 AI·로보틱스 세션을 해요. 젠슨 황 기조연설은 아직 안 나왔어요.",
+   "source": "NVIDIA CES 2027 행사 페이지",
+   "url": "https://www.nvidia.com/en-us/events/ces/",
+   "found": "2026-12-28"
+  },
+  {
+   "ticker": "ABBV",
+   "company": "AbbVie",
+   "name": "JP모건 헬스케어 콘퍼런스",
+   "start": "2027-01-11",
+   "end": "2027-01-14",
+   "place": "샌프란시스코",
+   "time_kst": "",
+   "sure": false,
+   "note": "애브비는 2026년 이 행사에서 노변담화를 했어요. 2027년 발표 공지는 아직 못 찾았어요.",
+   "source": "J.P. Morgan 콘퍼런스 페이지",
+   "url": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
+   "found": "2026-12-28"
+  },
+  {
+   "ticker": "IONQ",
+   "company": "IonQ",
+   "name": "JP모건 헬스케어 콘퍼런스",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "place": "샌프란시스코",
+   "time_kst": "1월 14일 03:30",
+   "sure": true,
+   "note": "제45회 JP모건 헬스케어 콘퍼런스에서 발표해요. 웹캐스트가 제공돼요.",
+   "source": "IonQ IR 행사 페이지",
+   "url": "https://investors.ionq.com/events-and-presentations/events/event-details/2027/JP-Morgan-2027-Healthcare-Conference--2027-6-frLNZge9/default.aspx",
+   "found": "2026-12-28"
+  }
+ ]
+}
