@@ -72,20 +72,6 @@
    "found": "2026-12-28"
   },
   {
-   "ticker": "SMR",
-   "company": "NuScale Power",
-   "name": "골드만삭스 에너지 콘퍼런스",
-   "start": "2027-01-07",
-   "end": "2027-01-07",
-   "place": "마이애미",
-   "time_kst": "",
-   "sure": true,
-   "note": "골드만삭스의 에너지·클린테크·유틸리티 콘퍼런스에 참가해요. 초청받은 고객만 볼 수 있어요.",
-   "source": "NuScale 투자자 행사 페이지",
-   "url": "https://www.nuscalepower.com/investors/events",
-   "found": "2026-12-28"
-  },
-  {
    "ticker": "GOOGL",
    "company": "Alphabet",
    "name": "NRF 2027 리테일 빅쇼",
@@ -111,20 +97,6 @@
    "note": "애브비는 2026년 이 행사에서 노변담화를 했어요. 2027년 발표 공지는 아직 못 찾았어요.",
    "source": "J.P. Morgan 콘퍼런스 페이지",
    "url": "https://www.jpmorgan.com/about-us/events-conferences/health-care-conference",
-   "found": "2026-12-28"
-  },
-  {
-   "ticker": "SMR",
-   "company": "NuScale Power",
-   "name": "UBS 에너지·유틸리티 콘퍼런스",
-   "start": "2027-01-11",
-   "end": "2027-01-11",
-   "place": "유타주 디어밸리",
-   "time_kst": "",
-   "sure": true,
-   "note": "UBS의 글로벌 에너지·유틸리티 겨울 콘퍼런스에 참가해요. 초청받은 고객만 볼 수 있어요.",
-   "source": "NuScale 투자자 행사 페이지",
-   "url": "https://www.nuscalepower.com/investors/events",
    "found": "2026-12-28"
   },
   {
@@ -167,20 +139,6 @@
    "note": "이사 8명 선임과 임원 보수, 주식 보상 계획 등을 표결해요. 온라인으로만 열려요.",
    "source": "Micron 2026 주주총회 소집 공고",
    "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Micron-Proxy-Statement.pdf",
-   "found": "2026-12-28"
-  },
-  {
-   "ticker": "SMR",
-   "company": "NuScale Power",
-   "name": "니덤 그로스 콘퍼런스",
-   "start": "2027-01-14",
-   "end": "2027-01-15",
-   "place": "온라인",
-   "time_kst": "",
-   "sure": true,
-   "note": "제29회 니덤 그로스 콘퍼런스에 온라인으로 참가해요. 초청받은 고객만 볼 수 있어요.",
-   "source": "NuScale 투자자 행사 페이지",
-   "url": "https://www.nuscalepower.com/investors/events",
    "found": "2026-12-28"
   },
   {
