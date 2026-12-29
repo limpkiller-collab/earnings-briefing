@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.27";   // 위클리 리뷰 52주차
+const LAST_UPDATED = "2026.12.29";   // 위클리 리뷰 52주차
 
 const REPORTS_DB = [
   {
@@ -1467,9 +1467,9 @@ const VAL_DB = [
   { ticker: "ABBV", price: 284.88, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
   { ticker: "O", price: 58.62, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
   { ticker: "CRWV", price: 55.74, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 31.21, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "IONQ", price: 29.57, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
   { ticker: "SMR", price: 3.03, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
-  { ticker: "000660", price: 1182000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
+  { ticker: "000660", price: 1134000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
 
 // 기업 이벤트 (실적발표 제외 · macro-briefing 월간 갱신 때 함께 확인 · estimated=보도 기준 예상)
@@ -1633,6 +1633,19 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-29",
+    chg: -4.67, chg_label: "-4.67%", price_label: "$29.57", cause: "업종 약세 (📎 후속)",
+    oneliner: "양자주가 함께 내렸어요. 12월 18일 종가보다 19.5% 낮고 11월 30일 $26.26은 지켰어요.",
+    spark: [26.26, 27.89, 28.79, 34.64, 30.99, 31.21, 31.05, 32.17, 30.02, 29.0, 28.4, 29.76, 29.97, 33.05, 36.72, 36.23, 32.7, 31.21, 31.02, 29.57],
+    created: "2026.12.29", file: "급등락/급등락_MARKET_2026.12.18.html"
+  },
+  {
+    asset: "000660", name: "SK하이닉스", kind: "stock", date: "2026-12-28",
+    chg: -3.74, chg_label: "-3.74%", price_label: "1,134,000원", cause: "수출통제 우려 (📎 후속)",
+    oneliner: "반도체 업종이 함께 내렸어요. 개인 매도가 겹쳤고 100만원 선은 지켰어요.",
+    created: "2026.12.29", file: "급등락/급등락_MARKET_2026.12.23.html"
+  },
   {
     asset: "SMR", name: "NuScale Power", kind: "stock", date: "2026-12-25",
     chg: 5.94, chg_label: "+5.94%", price_label: "$3.03", cause: "변동성 (📎 후속)",
