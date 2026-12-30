@@ -643,7 +643,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.29";   // 위클리 리뷰 52주차
+const LAST_UPDATED = "2026.12.30";   // 급등락 MU 1건 · IONQ 후속 · 케이스실러·소비자신뢰 캘린더
 
 const REPORTS_DB = [
   {
@@ -1313,8 +1313,8 @@ const MACRO_UPCOMING_DB = [
   { id: "INDPRO", name: "산업생산", short: "산업생산", period: "12월", date: "2027-01-15", estimated: true, utc: null, tier: 1, last_release: "2026-12-16" },
   { id: "HOUSING", name: "주택착공·건축허가", short: "주택착공", period: "12월", date: "2027-01-20", estimated: false, utc: "20270120T133000Z", tier: 1, last_release: "2026-12-17" },
   { id: "FOMC_MIN", name: "FOMC 의사록", short: "의사록", period: "12월 회의", date: "2026-12-31", estimated: true, utc: null, tier: 2, last_release: "2026-11-19" },
-  { id: "CASESHILLER", name: "케이스실러 주택가격", short: "케이스실러", period: "10월", date: "2026-12-29", estimated: true, utc: null, tier: 1, last_release: "2026-11-24" },
-  { id: "CONF", name: "CB 소비자신뢰", short: "소비자신뢰", period: "12월", date: "2026-12-30", estimated: true, utc: null, tier: 1, last_release: "2026-11-25" },
+  { id: "CASESHILLER", name: "케이스실러 주택가격", short: "케이스실러", period: "11월", date: "2027-01-26", estimated: true, utc: null, tier: 1, last_release: "2026-12-29" },
+  { id: "CONF", name: "CB 소비자신뢰", short: "소비자신뢰", period: "1월", date: "2027-01-27", estimated: true, utc: null, tier: 1, last_release: "2026-12-23" },
   { id: "PCE", name: "PCE 물가지수", short: "PCE", period: "12월", date: "2027-01-28", estimated: false, utc: "20270128T133000Z", tier: 3, last_release: "2026-12-23" },
   { id: "GDP_2ND", name: "GDP 잠정치", short: "GDP잠정", period: "4분기", date: "2027-02-25", estimated: false, utc: "20270225T133000Z", tier: 2, last_release: "2026-11-25" },
   { id: "DURABLE", name: "내구재 주문", short: "내구재", period: "12월", date: "2027-01-27", estimated: false, utc: "20270127T133000Z", tier: 1, last_release: "2026-12-23" },
@@ -1458,7 +1458,7 @@ const WATCH_DB = [
 // 밸류에이션 스냅샷 (실적 보고서 발행 시 해당 종목 행 갱신 · KRW 종목은 원 단위 · eps는 조정 EPS 컨센서스)
 const VAL_DB = [
   { ticker: "NVDA", price: 140.81, tgt: 265.23, eps_cur: 9.34, eps_next: 15.86, note: "발표 후 11.17 집계" },
-  { ticker: "MU", price: 773.92, tgt: 1395, eps_cur: 175.05, eps_next: null, note: "12.18 조회(S&P Global 48명·발표 전 추정치)" },
+  { ticker: "MU", price: 712.35, tgt: 1395, eps_cur: 175.05, eps_next: null, note: "12.18 조회(S&P Global 48명·발표 전 추정치)" },
   { ticker: "MSFT", price: 439.20, tgt: 605.12, eps_cur: 19.76, eps_next: 23.69, note: "" },
   { ticker: "GOOGL", price: 279.92, tgt: 429.68, eps_cur: 11.89, eps_next: 15.36, note: "⚠ 목표가 하향 전" },
   { ticker: "AAPL", price: 328.73, tgt: 332.39, eps_cur: 9.55, eps_next: null, note: "⚠ 목표가 10.30 집계 · FY28 미공개" },
@@ -1467,7 +1467,7 @@ const VAL_DB = [
   { ticker: "ABBV", price: 284.88, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
   { ticker: "O", price: 58.62, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
   { ticker: "CRWV", price: 55.74, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 29.57, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "IONQ", price: 32.05, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
   { ticker: "SMR", price: 3.03, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
   { ticker: "000660", price: 1134000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
@@ -1633,6 +1633,20 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "MU", name: "Micron", kind: "stock", date: "2026-12-30",
+    chg: -4.54, chg_label: "-4.54%", price_label: "$712.35", cause: "가격 둔화 전망",
+    oneliner: "트렌드포스의 가격 상승세 둔화 전망에 CXMT 이슈가 겹쳤어요. 7거래일 연속 내렸어요.",
+    spark: [731.58, 719.51, 761.1, 727.08, 678.12, 665.15, 739.08, 709.77, 756.75, 739.65, 743.26, 801.79, 859.81, 806.37, 800.0, 773.92, 771.03, 760.19, 746.26, 712.35],
+    created: "2026.12.30", file: "급등락/급등락_MU_2026.12.30.html"
+  },
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-30",
+    chg: 8.39, chg_label: "+8.39%", price_label: "$32.05", cause: "지수 편입 (📎 후속)",
+    oneliner: "S&P MidCap 400 편입 소식에 올랐어요. 11월 30일 종가 $26.26은 지켰어요.",
+    spark: [27.89, 28.79, 34.64, 30.99, 31.21, 31.05, 32.17, 30.02, 29.0, 28.4, 29.76, 29.97, 33.05, 36.72, 36.23, 32.7, 31.21, 31.02, 29.57, 32.05],
+    created: "2026.12.30", file: "급등락/급등락_MARKET_2026.12.18.html"
+  },
   {
     asset: "IONQ", name: "IonQ", kind: "stock", date: "2026-12-29",
     chg: -4.67, chg_label: "-4.67%", price_label: "$29.57", cause: "업종 약세 (📎 후속)",
