@@ -234,32 +234,11 @@ def main():
         signals=sig, history=hist, stale=stale, errors=errors, src=src)
     json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
 
-    # 푸시: 매일 재산정 결과를 점수와 함께 보낸다. 구간 상승·확인 신호 신규 점등은 제목에서 강조
-    st = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    prev_tier, prev_conf, prev_score = st.get("tier", 0), st.get("confirm", False), st.get("score")
-    on_names = " · ".join(f"{s['label']} {s['value']}{s['unit']}" for s in sig if s["on"])
-    tier_name = ["관망", "1차 매수 구간", "2차 매수 구간"][tier]
-    if prev_score is None or prev_score == score:
-        delta = "직전과 같음"
-    else:
-        delta = f"직전 {prev_score}점 {'▲' if score > prev_score else '▼'}{abs(score - prev_score)}"
-    # 평소 알림은 아이콘 뱃지를 올리지 않는다(PUSH 4번째 칸 nobadge → sw.js가 뱃지 생략)
-    badge = "badge"
-    if tier > prev_tier:
-        title = f"🎯 매수 시그널 {score}/{MAXW}점 — {'1차' if tier == 1 else '2차'} 매수 구간 진입"
-    elif tier >= 1 and confirm and not prev_conf:
-        title = f"✅ 바닥 확인 신호 — 3차 매수 검토 ({score}/{MAXW}점)"
-    else:
-        title = f"🎯 매수 시그널 {score}/{MAXW}점 · {tier_name}"
-        badge = "nobadge"
-    body = f"{dates[i][5:].replace('-', '/')} 종가 기준 · {delta} · 1차 {T1}점 / 2차 {T2}점" + (f" · 켜진 신호: {on_names}" if on_names else "")
-    push = (title, body, badge)
+    # 알림은 대시홈으로 이관됨(2026-12-30). state.json에는 최신 상태만 기록한다.
     json.dump(dict(tier=tier, confirm=confirm, score=score, asof=dates[i]), open(STATE, "w"))
     print("출처:", " · ".join(f"{k}={v['name']}({v['last']})" for k, v in src.items()))
     print(f"{dates[i]} S&P {px[i]:.0f} DD {DD[i]*100:.1f}% F&G {FG[i]} VIX {VIX[i]} HY {out['hy_bp']}bp → 점수 {score}/{MAXW} (구간 {tier}, 확인 {confirm})")
     for e in errors: print("WARN", e, file=sys.stderr)
-    if push:
-        print("PUSH\t" + "\t".join(push))
 
 
 if __name__ == "__main__":

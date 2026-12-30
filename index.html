@@ -261,14 +261,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 .thbtn:hover{background:var(--g50)}
 .thbtn .i-sun,.thbtn.dk .i-moon{display:none}
 .thbtn.dk .i-sun{display:block}
-.nbtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--g200);background:var(--surface);color:var(--g600);
-  cursor:pointer;display:grid;place-items:center;padding:0;position:relative;-webkit-tap-highlight-color:transparent;transition:.12s}   /* v2.10 원형 아이콘 */
-.nbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nbtn:hover{background:var(--g50)}
-.nbtn.on{color:var(--green)}
-.nbtn.on svg .fl{fill:var(--green-bg)}
-.nbtn .nd-dot{position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--surface);display:none}
-.nbtn.on .nd-dot{display:block}
+.nbtn{display:none} /* 대시홈으로 알림 이관 완료 */
 
 .dim{position:fixed;inset:0;background:rgba(25,31,40,.45);opacity:0;visibility:hidden;
   transition:.22s;z-index:60}
@@ -528,7 +521,6 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
   <div class="brand"><span class="dot">📊</span> 마켓브리핑</div>
   <div class="right">
     <button type="button" class="thbtn" id="thbtn" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
-    <button type="button" class="nbtn" id="nbtn" aria-label="알림" title="알림"><span class="nd-dot"></span><svg viewBox="0 0 24 24"><path class="fl" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button>
   </div>
 </div>
 
@@ -627,17 +619,6 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
   <button type="button" id="seg-signal" aria-label="매수 시그널" title="매수 시그널"><svg viewBox="0 0 24 24"><circle class="fl" cx="12" cy="12" r="8.5"/><circle class="in" cx="12" cy="12" r="4.5"/><circle class="keep" cx="12" cy="12" r="1.2"/><path class="keep" d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span class="nd"></span></button>
   <button type="button" id="seg-cal" aria-label="일정" title="일정"><svg viewBox="0 0 24 24"><rect class="fl" x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path class="in" d="M3.5 10h17"/><path class="in" d="M8 3v4M16 3v4"/><rect class="in" x="7.5" y="13" width="3" height="3" rx=".6"/></svg><span class="nd"></span></button>
 </div></nav>
-
-<div class="dim" id="notify-dim"></div>
-<div class="sheet" id="notify-sheet" role="dialog" aria-modal="true" aria-labelledby="notify-title">
-  <div class="grab"></div>
-  <div class="sh">
-    <span class="st" id="notify-title">🔔 알림 받기</span>
-    <button type="button" class="sx" id="notify-close" aria-label="닫기">✕</button>
-  </div>
-  <div class="sd">새 실적 보고서·경제 지표·급등락 분석이 나오면 아이폰으로 알려드려요. 한 번만 설정하면 돼요.</div>
-  <div id="notify-body"></div>
-</div>
 
 <div class="toast" id="toast"></div>
 
@@ -3074,10 +3055,7 @@ function renderBadges(){
   });
   /* 홈 화면 아이콘 뱃지 (iOS 16.4+ PWA · 안읽음 수) */
   try {
-    const n = unreadCount('thread');
-    if ('setAppBadge' in navigator) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
-    /* sw.js가 푸시 수신 때 이 값에 +1 해서 뱃지를 올린다 */
-    if ('caches' in window) caches.open('mb-badge').then(c => c.put('./__badge', new Response(String(n)))).catch(() => {});
+    if ('clearAppBadge' in navigator) navigator.clearAppBadge().catch(() => {});
   } catch(e) {}
 }
 
@@ -3812,117 +3790,10 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-/* ===== 웹푸시 구독 ===== */
-const VAPID_PUBLIC_KEY = 'BNyxJGZtqpXxFwptu42kILeG_uLlOuMdwG12JJL2RX03JDKInoFt_4uw2N8kui57IfQnq8fsOBbiXIHxK0cYSaY';
-
-function b64ToUint8(base64) {
-  const padding = '='.repeat((4 - (base64.length % 4)) % 4);
-  const raw = atob((base64 + padding).replace(/-/g, '+').replace(/_/g, '/'));
-  return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
+/* 알림 기능은 대시홈으로 이관됨 (2026-12-30). 기존 구독이 남아 있으면 조용히 해제 */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistration().then(r => r && r.pushManager && r.pushManager.getSubscription()).then(s => { if (s) s.unsubscribe().catch(() => {}); }).catch(() => {});
 }
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-const nb = document.getElementById('notify-body');
-
-/* --- 바텀시트 열기·닫기 --- */
-const nBtn   = document.getElementById('nbtn');
-const nSheet = document.getElementById('notify-sheet');
-const nDim   = document.getElementById('notify-dim');
-function openNotify(){
-  nSheet.classList.add('on'); nDim.classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-function closeNotify(){
-  nSheet.classList.remove('on'); nDim.classList.remove('on');
-  document.body.style.overflow = '';
-}
-nBtn.onclick = openNotify;
-nDim.onclick = closeNotify;
-document.getElementById('notify-close').onclick = closeNotify;
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && nSheet.classList.contains('on')) closeNotify(); });
-
-function html(s){ nb.innerHTML = s; }
-function stat(cls, msg){
-  const el = document.getElementById('nstat');
-  if (el){ el.className = 'nstat ' + cls; el.textContent = msg; }
-}
-
-function render() {
-  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-    html('<div class="nstat err">이 브라우저는 웹푸시를 지원하지 않아요.' +
-         (isIOS ? ' 아이폰은 홈 화면에 추가한 뒤 그 앱에서 열어야 해요.' : '') + '</div>');
-    return;
-  }
-  if (isIOS && !isStandalone) {
-    html('<ol class="steps">' +
-      '<li>사파리 하단 <b>공유</b> 버튼을 누르세요</li>' +
-      '<li><b>홈 화면에 추가</b>를 선택하세요</li>' +
-      '<li>홈 화면의 <b>마켓브리핑</b> 아이콘으로 다시 여세요</li>' +
-      '<li>여기로 돌아와 <b>알림 켜기</b>를 누르면 끝이에요</li></ol>' +
-      '<div class="nstat info" id="nstat">아이폰은 홈 화면에 추가한 앱에서만 알림을 켤 수 있어요.</div>');
-    return;
-  }
-  if (Notification.permission === 'denied') {
-    html('<div class="nstat err" id="nstat">알림이 차단돼 있어요. 설정 → 알림에서 마켓브리핑을 허용해 주세요.</div>');
-    return;
-  }
-  html('<button class="btn" id="btn-sub">알림 켜기</button>' +
-       '<button class="btn sub" id="btn-copy" style="display:none">구독정보 복사</button>' +
-       '<div class="nstat info" id="nstat"></div>' +
-       '<textarea id="sub-json" readonly></textarea>');
-  document.getElementById('btn-sub').onclick = subscribe;
-  document.getElementById('btn-copy').onclick = copySub;
-  navigator.serviceWorker.getRegistration().then(r => r && r.pushManager.getSubscription()).then(s => {
-    if (s) showSub(s, '이미 알림이 켜져 있어요. 아직 등록 전이라면 아래 구독정보를 복사해 전달해 주세요.');
-  }).catch(()=>{});
-}
-
-async function subscribe() {
-  const btn = document.getElementById('btn-sub');
-  btn.disabled = true; stat('info', '설정 중이에요...');
-  try {
-    const reg = await navigator.serviceWorker.register('./sw.js');
-    await navigator.serviceWorker.ready;
-    const perm = await Notification.requestPermission();
-    if (perm !== 'granted') { stat('err', '알림 권한이 허용되지 않았어요.'); btn.disabled = false; return; }
-    let sub = await reg.pushManager.getSubscription();
-    if (!sub) {
-      sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: b64ToUint8(VAPID_PUBLIC_KEY),
-      });
-    }
-    showSub(sub, '알림이 켜졌어요! 아래 구독정보를 복사해 Claude에 붙여넣어 주세요.');
-  } catch (e) {
-    stat('err', '실패: ' + e.message);
-    btn.disabled = false;
-  }
-}
-
-function showSub(sub, msg) {
-  nBtn.classList.add('on');
-  nBtn.setAttribute('aria-label', '알림 켜짐'); nBtn.title = '알림 켜짐';   /* v2.10: 아이콘 유지, 초록 점으로 상태 표시 */
-  const ta = document.getElementById('sub-json');
-  ta.value = JSON.stringify(sub.toJSON());
-  ta.style.display = 'block';
-  document.getElementById('btn-copy').style.display = 'inline-block';
-  const b = document.getElementById('btn-sub');
-  if (b) { b.disabled = true; b.textContent = '알림 켜짐'; }
-  stat('ok', msg);
-}
-
-async function copySub() {
-  const ta = document.getElementById('sub-json');
-  try {
-    await navigator.clipboard.writeText(ta.value);
-    stat('ok', '복사했어요. Claude 대화창에 붙여넣어 주세요.');
-  } catch (e) {
-    ta.select();
-    stat('info', '길게 눌러 복사해 주세요.');
-  }
-}
-
-render();
 </script>
 <script>
 /* ===== 테마 전환 (이 기기 localStorage 'mb-theme' · 선택 전엔 시스템 설정을 따름) ===== */
