@@ -624,7 +624,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2026.12.31";   // 급등락 CRWV 1건 · IONQ·SMR 후속 · FOMC 의사록
+const LAST_UPDATED = "2027.01.01";   // 급등락 금리 2종 · CRWV·IONQ 후속
 
 const REPORTS_DB = [
   {
@@ -1290,7 +1290,7 @@ const MACRO_REPORTS_DB = [
 // 경제 지표 일정 (모든 날짜 한국시간 · tier 3=★★★ 2=★★ 1=★ · last_release=직전 발표일)
 const MACRO_UPCOMING_DB = [
   { id: "ADP", name: "ADP 민간고용", short: "ADP", period: "12월", date: "2027-01-06", estimated: true, utc: null, tier: 1, last_release: "2026-12-02" },
-  { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2026-12-31", estimated: true, utc: "20261231T133000Z", tier: 1, last_release: "2026-12-23" },
+  { id: "CLAIMS", name: "주간 신규실업수당", short: "실업수당", period: "주간", date: "2027-01-07", estimated: true, utc: "20270107T133000Z", tier: 1, last_release: "2026-12-31" },
   { id: "NFP", name: "고용보고서(NFP)", short: "고용보고서", period: "12월", date: "2027-01-08", estimated: false, utc: "20270108T133000Z", tier: 3, last_release: "2026-12-04" },
   { id: "UMICH", name: "미시간대 소비자심리", short: "미시간대", period: "1월 예비", date: "2027-01-09", estimated: true, utc: null, tier: 1, last_release: "2026-12-19" },
   { id: "CPI", name: "소비자물가지수(CPI)", short: "CPI", period: "12월", date: "2027-01-13", estimated: false, utc: "20270113T133000Z", tier: 3, last_release: "2026-12-10" },
@@ -1454,8 +1454,8 @@ const VAL_DB = [
   { ticker: "KO", price: 92.79, tgt: 95.63, eps_cur: 3.35, eps_next: 3.51, note: "" },
   { ticker: "ABBV", price: 284.88, tgt: 283.19, eps_cur: 13.95, eps_next: 16.04, note: "" },
   { ticker: "O", price: 58.62, tgt: 64.63, eps_cur: 4.455, eps_next: null, note: "P/AFFO" },
-  { ticker: "CRWV", price: 53.82, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
-  { ticker: "IONQ", price: 33.92, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
+  { ticker: "CRWV", price: 51.57, tgt: 134.58, eps_cur: -3.99, eps_next: -1.97, note: "적자 · 추정 10.27 집계(발표 전)" },
+  { ticker: "IONQ", price: 32.49, tgt: 62.28, eps_cur: -1.31, eps_next: null, note: "적자 · 추정 10.15 집계 · FY27 확인 불가" },
   { ticker: "SMR", price: 2.85, tgt: 10.38, eps_cur: -0.48, eps_next: -0.62, note: "적자 · 목표가 11.06 집계" },
   { ticker: "000660", price: 1134000, tgt: 3096288, eps_cur: 354500, eps_next: 467761, note: "컨센 편차 큼" }
 ];
@@ -1621,6 +1621,34 @@ const monthlyOne = r => (window.MONTHLY_ONE && window.MONTHLY_ONE[r.id]) || MONT
 // kind: stock | rate | fx | market · chg: 주가·환율은 % / 금리는 bp · cause: 주원인 한 단어(무채색 배지) · file null이면 카드만
 // spark: 최근 20거래일 종가(오래된→최신) — 스레드 행의 미니 스파크라인에 쓴다 (gen_mover_charts.py의 TREND 배열 그대로)
 const MOVERS_DB = [
+  {
+    asset: "US10Y", name: "미국 10년물", kind: "rate", date: "2027-01-01",
+    chg: 15, chg_label: "+15bp", price_label: "5.21%", cause: "지정학·유가",
+    oneliner: "이란 공습 검토 보도에 유가가 뛰며 20거래일 최고로 올랐어요. 하루 상승폭도 가장 커요.",
+    spark: [5.08, 5.01, 5.01, 5.01, 4.92, 4.93, 4.88, 4.86, 4.84, 4.9, 4.99, 4.98, 5.02, 5.02, 5.03, 5.04, 5.04, 5.07, 5.06, 5.21],
+    created: "2027.01.01", file: "급등락/급등락_US10Y_2027.01.01.html"
+  },
+  {
+    asset: "US2Y", name: "미국 2년물", kind: "rate", date: "2027-01-01",
+    chg: 15, chg_label: "+15bp", price_label: "4.98%", cause: "지정학·유가",
+    oneliner: "10년물과 같은 15bp 올랐어요. 연준 의사록이 매파적이라는 평가도 겹쳤어요.",
+    spark: [4.86, 4.79, 4.79, 4.83, 4.78, 4.78, 4.74, 4.72, 4.67, 4.71, 4.81, 4.81, 4.86, 4.85, 4.86, 4.85, 4.85, 4.85, 4.83, 4.98],
+    created: "2027.01.01", file: "급등락/급등락_US10Y_2027.01.01.html"
+  },
+  {
+    asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2027-01-01",
+    chg: -4.18, chg_label: "-4.18%", price_label: "$51.57", cause: "업종 약세 (📎 후속)",
+    oneliner: "AI 인프라주 약세가 이어졌어요. 12월 22일 종가 $52.27 아래로 내려왔어요.",
+    spark: [54.62, 47.94, 45.23, 44.87, 46.94, 43.93, 40.75, 39.55, 41.24, 47.16, 51.61, 55.51, 54.86, 52.27, 55.74, 57.05, 57.79, 56.46, 53.82, 51.57],
+    created: "2027.01.01", file: "급등락/급등락_CRWV_2026.12.31.html"
+  },
+  {
+    asset: "IONQ", name: "IonQ", kind: "stock", date: "2027-01-01",
+    chg: -4.22, chg_label: "-4.22%", price_label: "$32.49", cause: "위험 회피 (📎 후속)",
+    oneliner: "AI주와 함께 내렸어요. 11월 30일 종가 $26.26은 지켰어요.",
+    spark: [34.64, 30.99, 31.21, 31.05, 32.17, 30.02, 29.0, 28.4, 29.76, 29.97, 33.05, 36.72, 36.23, 32.7, 31.21, 31.02, 29.57, 32.05, 33.92, 32.49],
+    created: "2027.01.01", file: "급등락/급등락_MARKET_2026.12.18.html"
+  },
   {
     asset: "CRWV", name: "CoreWeave", kind: "stock", date: "2026-12-31",
     chg: -4.68, chg_label: "-4.68%", price_label: "$53.82", cause: "업종 약세",
