@@ -624,7 +624,7 @@ h2{font-size:20px;font-weight:800;letter-spacing:-0.03em;margin:0 0 14px;display
 
 <script>
 // ===== 스킬이 갱신하는 데이터 블록 (새 항목은 배열 맨 앞에 추가) =====
-const LAST_UPDATED = "2027.01.01";   // 급등락 금리 2종 · CRWV·IONQ 후속
+const LAST_UPDATED = "2027.01.02";   // 급등락 금리 2종 · CRWV·IONQ 후속
 
 const REPORTS_DB = [
   {
@@ -1603,6 +1603,8 @@ const WEEKLY_REPORTS_DB = [
 //   이 배열에는 공개해도 되는 것만 둔다: id(YYYY-MM_invest|asset) · kind · month("YYYY년 M월") · verdict/vlabel · created · file.
 //   한줄평(oneliner)은 여기 쓰지 말 것 — monthly/index.enc.json 에 암호화해 두면 잠금 해제된 기기에서만 채워진다.
 const MONTHLY_DB = [
+  { id: "2026-12_invest", kind: "invest", month: "2026년 12월", verdict: "MIX", vlabel: "혼조", created: "2027.01.02", file: "monthly.html?id=2026-12_invest" },
+  { id: "2026-12_asset",  kind: "asset",  month: "2026년 12월", verdict: "GOOD", vlabel: "좋음", created: "2027.01.02", file: "monthly.html?id=2026-12_asset" },
   { id: "2026-11_invest", kind: "invest", month: "2026년 11월", verdict: "BAD", vlabel: "나쁨", created: "2026.12.12", file: "monthly.html?id=2026-11_invest" },
   { id: "2026-11_asset", kind: "asset",  month: "2026년 11월", verdict: "BAD", vlabel: "나쁨", created: "2026.12.12", file: "monthly.html?id=2026-11_asset" },
   { id: "2026-10_invest", kind: "invest", month: "2026년 10월", verdict: "BAD", vlabel: "나쁨", created: "2026.11.07", file: "monthly.html?id=2026-10_invest" },

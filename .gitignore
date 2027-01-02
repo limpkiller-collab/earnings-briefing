@@ -2,4 +2,4 @@
 temp/
 __pycache__/
 
-index.html.bak_*
+*.bak_*
